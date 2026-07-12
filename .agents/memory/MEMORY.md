@@ -1,0 +1,3 @@
+- [Personal Brand Site — Dark Mode Pattern](personal-brand-dark-mode.md) — dark class must go on html element via inline script, not on a wrapper div inside React
+- [Personal Brand Site — SKILLS Data Shape](personal-brand-skills-shape.md) — SKILLS must be an array of objects, not a plain keyed object, since Skills.tsx uses .map()
+- [Tailwind v4 @apply Custom Utilities](tailwind-v4-apply-custom.md) — cannot @apply a custom utility class defined in the same file; must inline the CSS properties directly

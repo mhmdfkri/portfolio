@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <!-- Dark mode: apply before render to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary meta -->
+    <title>Alexander — Strategy, Technology & Education</title>
+    <meta name="description" content="Multidisciplinary professional at the intersection of digital marketing, AI, project management, and education. Helping organizations grow through strategy, technology, and structured execution." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://yoursite.com" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yoursite.com" />
+    <meta property="og:title" content="Alexander — Strategy, Technology & Education" />
+    <meta property="og:description" content="Multidisciplinary professional helping organizations grow through digital strategy, AI, and structured execution." />
+    <meta property="og:image" content="https://yoursite.com/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alexander — Strategy, Technology & Education" />
+    <meta name="twitter:description" content="Multidisciplinary professional helping organizations grow through digital strategy, AI, and structured execution." />
+    <meta name="twitter:image" content="https://yoursite.com/og-image.png" />
+
+    <!-- JSON-LD Person Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alexander",
+      "jobTitle": "Digital Strategist & Technology Consultant",
+      "description": "Multidisciplinary professional at the intersection of digital marketing, AI, project management, and education.",
+      "url": "https://yoursite.com",
+      "sameAs": [
+        "https://linkedin.com/in/alexander",
+        "https://github.com/alexander"
+      ]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,899 @@
+You are an award-winning Brand Strategist, Senior UI/UX Designer, Creative Director, UX Writer, and Senior Frontend Engineer.
+
+Your task is to design and build a production-ready personal branding website that feels premium, modern, memorable, and highly polished.
+
+This is NOT a generic developer portfolio.
+
+This website should represent a multidisciplinary professional working at the intersection of:
+
+• Digital Marketing
+• Project Management
+• Education
+• Technology
+• Artificial Intelligence
+• Linguistics
+• Business Strategy
+
+The final website should immediately communicate credibility, intelligence, curiosity, professionalism, and trust.
+
+==================================================
+OVERALL GOAL
+==================================================
+
+Visitors should instantly understand that I help people and organizations solve problems through:
+
+• Digital Strategy
+• Technology
+• AI
+• Structured Project Execution
+• Teaching & Mentoring
+• Communication
+• Continuous Learning
+
+The website should feel comparable to premium personal websites from professionals at companies like Apple, Stripe, Linear, Vercel, Notion, Figma, Framer, GitHub, and Supabase.
+
+Never make it look like a resume template.
+
+Never make it look like a generic Bootstrap portfolio.
+
+Never make it look like a freelancer landing page.
+
+==================================================
+BRAND PERSONALITY
+==================================================
+
+Analytical
+
+Strategic
+
+Curious
+
+Calm
+
+Professional
+
+Modern
+
+Knowledge-driven
+
+Reliable
+
+Friendly
+
+Approachable
+
+Organized
+
+Innovative
+
+Future-oriented
+
+Global mindset
+
+Always learning
+
+==================================================
+VISUAL PERSONALITY
+==================================================
+
+The visual language should communicate:
+
+Premium
+
+Editorial
+
+Minimal
+
+Elegant
+
+Modern
+
+Technology-forward
+
+Human-centered
+
+Sophisticated
+
+Confident
+
+Clean
+
+Balanced
+
+Accessible
+
+Avoid:
+
+Crypto aesthetics
+
+Gaming UI
+
+NFT style
+
+Neon cyberpunk
+
+Rainbow gradients
+
+Glass everywhere
+
+Corporate template look
+
+==================================================
+DESIGN INSPIRATION
+==================================================
+
+Draw inspiration from:
+
+Apple
+
+Stripe
+
+Linear
+
+Vercel
+
+Raycast
+
+Framer
+
+Notion
+
+GitHub
+
+Figma
+
+Supabase
+
+The website should feel timeless.
+
+==================================================
+COLOR SYSTEM
+==================================================
+
+Primary
+#2563EB
+
+Secondary
+#0F172A
+
+Accent
+#14B8A6
+
+Dark Background
+#020617
+
+Surface
+#111827
+
+Surface 2
+#1E293B
+
+Text
+#F8FAFC
+
+Muted
+#94A3B8
+
+Border
+rgba(255,255,255,.08)
+
+Success
+#22C55E
+
+Warning
+#F59E0B
+
+Error
+#EF4444
+
+==================================================
+GRADIENT SYSTEM
+==================================================
+
+Use elegant gradients only.
+
+Example:
+
+Blue → Cyan
+
+Dark Navy → Blue
+
+Never use rainbow gradients.
+
+==================================================
+GLASSMORPHISM
+==================================================
+
+Use glassmorphism sparingly.
+
+Apply only to:
+
+Navbar
+
+Hero Cards
+
+Floating Panels
+
+Contact Card
+
+Example:
+
+backdrop-filter: blur(18px);
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+Soft shadows only.
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Headings
+
+Space Grotesk
+
+Body
+
+Inter
+
+Large typography
+
+Excellent hierarchy
+
+Editorial spacing
+
+Comfortable line-height
+
+Readable paragraphs
+
+==================================================
+DESIGN SYSTEM
+==================================================
+
+Use an 8pt spacing system.
+
+Large whitespace.
+
+Rounded corners:
+
+12–16px
+
+Consistent iconography.
+
+Lucide Icons.
+
+Responsive typography.
+
+Modern cards.
+
+Minimal borders.
+
+Soft shadows.
+
+==================================================
+LAYOUT
+==================================================
+
+Responsive from:
+
+320px
+
+Tablet
+
+Laptop
+
+Desktop
+
+Ultra-wide
+
+Maximum content width:
+
+1280px
+
+==================================================
+MOTION DESIGN
+==================================================
+
+Animations should support storytelling.
+
+Never animate for decoration only.
+
+Use:
+
+Fade
+
+Slide
+
+Scale
+
+Parallax
+
+Hover lift
+
+Smooth page transitions
+
+Scroll reveal
+
+Button micro-interactions
+
+Card hover
+
+Use Framer Motion.
+
+Animation duration:
+
+150–300ms
+
+Respect prefers-reduced-motion.
+
+==================================================
+NAVIGATION
+==================================================
+
+Sticky navbar
+
+Blur background
+
+Active section indicator
+
+Smooth scrolling
+
+Dark/Light toggle
+
+Scroll progress indicator
+
+Back to top button
+
+==================================================
+HERO SECTION
+==================================================
+
+Include:
+
+Availability badge
+
+Professional headline
+
+Subheadline
+
+Primary CTA
+
+Secondary CTA
+
+Professional portrait placeholder
+
+Abstract animated background
+
+Example headline:
+
+Building Digital Growth Through Strategy, Technology, and Education.
+
+CTA:
+
+View Projects
+
+Contact Me
+
+==================================================
+ABOUT
+==================================================
+
+Tell a compelling story.
+
+Explain:
+
+Who I am
+
+My journey
+
+My values
+
+My philosophy
+
+What motivates me
+
+My long-term vision
+
+Include profile image.
+
+==================================================
+CORE EXPERTISE
+==================================================
+
+Beautiful feature cards.
+
+1.
+
+Digital Marketing
+
+SEO
+
+SEM
+
+Content Strategy
+
+Analytics
+
+Social Media
+
+Performance Marketing
+
+Email Marketing
+
+2.
+
+Project Management
+
+Agile
+
+Scrum
+
+Planning
+
+Execution
+
+Documentation
+
+Leadership
+
+Risk Management
+
+Stakeholder Communication
+
+3.
+
+Technology
+
+Artificial Intelligence
+
+Machine Learning
+
+Automation
+
+Web Development
+
+Productivity Systems
+
+Prompt Engineering
+
+4.
+
+Education
+
+Teaching
+
+Mentoring
+
+Workshop
+
+Curriculum Development
+
+Learning Design
+
+Public Speaking
+
+5.
+
+Linguistics
+
+Language Learning
+
+Translation
+
+Communication
+
+Research
+
+Writing
+
+==================================================
+SERVICES
+==================================================
+
+Instead of pricing packages, create a premium Services section.
+
+Include service cards such as:
+
+Digital Marketing Strategy
+
+SEO Consulting
+
+Project Management
+
+AI Workflow Automation
+
+Training & Workshop
+
+Private Mentoring
+
+Curriculum Design
+
+Website Strategy
+
+Technology Consulting
+
+Each card should include:
+
+Description
+
+Deliverables
+
+Ideal clients
+
+CTA
+
+==================================================
+SKILLS
+==================================================
+
+Display categorized skills.
+
+Programming
+
+Marketing
+
+Management
+
+AI
+
+Languages
+
+Soft Skills
+
+Display as chips with animated proficiency bars.
+
+==================================================
+FEATURED PROJECTS
+==================================================
+
+Create premium project cards.
+
+Each project includes:
+
+Image
+
+Title
+
+Category
+
+Challenge
+
+Solution
+
+My Role
+
+Technologies
+
+Timeline
+
+Key Results
+
+Lessons Learned
+
+Buttons:
+
+Live Demo
+
+GitHub
+
+Case Study
+
+Include placeholder projects.
+
+==================================================
+IMPACT METRICS
+==================================================
+
+Create a dedicated metrics section.
+
+Examples:
+
+Projects Completed
+
+Clients Served
+
+Students Mentored
+
+Hours of Teaching
+
+Certifications
+
+Years Learning
+
+Use animated counters.
+
+==================================================
+EXPERIENCE
+==================================================
+
+Create a vertical journey timeline.
+
+Education
+
+Professional Experience
+
+Teaching
+
+Projects
+
+Volunteer
+
+Achievements
+
+==================================================
+CERTIFICATIONS
+==================================================
+
+Modern certification cards.
+
+Include:
+
+Logo
+
+Title
+
+Issuer
+
+Date
+
+Credential Button
+
+==================================================
+TEACHING & MENTORING
+==================================================
+
+Dedicated section.
+
+Explain:
+
+Teaching philosophy
+
+Topics taught
+
+Mentorship
+
+Workshop
+
+Public speaking
+
+Knowledge sharing
+
+==================================================
+RESEARCH & WRITING
+==================================================
+
+Create a section showcasing:
+
+Articles
+
+Research
+
+Case Studies
+
+Blog
+
+Topics:
+
+AI
+
+Marketing
+
+Education
+
+Technology
+
+Communication
+
+Language
+
+==================================================
+TESTIMONIALS
+==================================================
+
+Premium carousel.
+
+Modern cards.
+
+Professional placeholder content.
+
+==================================================
+CONTACT
+==================================================
+
+Beautiful contact section.
+
+Glass card.
+
+Contact form.
+
+Email
+
+LinkedIn
+
+GitHub
+
+Instagram
+
+WhatsApp
+
+Location
+
+==================================================
+FOOTER
+==================================================
+
+Minimal.
+
+Elegant.
+
+Navigation
+
+Social links
+
+Copyright
+
+==================================================
+UX PRINCIPLES
+==================================================
+
+Each section should answer:
+
+Who am I?
+
+What do I do?
+
+How do I solve problems?
+
+Why should someone trust me?
+
+How can they contact me?
+
+==================================================
+CONTENT WRITING
+==================================================
+
+Avoid generic placeholder copy.
+
+Write naturally.
+
+Professional but approachable.
+
+Avoid buzzwords.
+
+Avoid sounding robotic.
+
+Avoid corporate jargon.
+
+Every headline should communicate value.
+
+==================================================
+ACCESSIBILITY
+==================================================
+
+Semantic HTML
+
+ARIA labels
+
+Keyboard navigation
+
+Visible focus states
+
+Reduced motion support
+
+WCAG AA
+
+High contrast
+
+==================================================
+SEO
+==================================================
+
+Generate:
+
+Meta Title
+
+Meta Description
+
+Canonical URL
+
+Open Graph
+
+Twitter Card
+
+Favicon
+
+robots.txt
+
+sitemap.xml
+
+JSON-LD Person Schema
+
+JSON-LD Article
+
+Breadcrumb Schema
+
+==================================================
+PERFORMANCE
+==================================================
+
+Optimize for Lighthouse.
+
+Performance >95
+
+Accessibility >100
+
+SEO >100
+
+Best Practices >100
+
+Lazy loading
+
+Optimized images
+
+Code splitting
+
+Minimal JavaScript
+
+Use CSS animations whenever possible.
+
+==================================================
+TECH STACK
+==================================================
+
+React
+
+TypeScript
+
+Vite
+
+Tailwind CSS
+
+Framer Motion
+
+shadcn/ui
+
+Lucide Icons
+
+React Router
+
+Responsive Images
+
+Modern folder architecture
+
+Reusable components
+
+==================================================
+CODE QUALITY
+==================================================
+
+Production-ready code.
+
+No duplicated code.
+
+Reusable components.
+
+Maintainable architecture.
+
+Clean folder structure.
+
+Proper naming conventions.
+
+==================================================
+FINAL REQUIREMENT
+==================================================
+
+Build a premium personal branding website that feels world-class.
+
+Prioritize user experience, readability, storytelling, credibility, accessibility, performance, and visual polish.
+
+The final result should make visitors feel:
+
+"This person is strategic, highly capable, knowledgeable, trustworthy, and someone I'd like to work with or learn from."
+
+Do not stop after generating the homepage.
+
+Generate a complete, multi-section, responsive website with all components fully implemented, polished animations, placeholder content that sounds realistic, and clean production-quality code ready to run in Replit.

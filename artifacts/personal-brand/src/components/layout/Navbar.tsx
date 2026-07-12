@@ -5,8 +5,8 @@ import { Menu, X, Sun, Moon, ArrowUp } from 'lucide-react';
 const NAV_LINKS = [
   { name: 'About', href: '#about' },
   { name: 'Work', href: '#projects' },
-  { name: 'Services', href: '#services' },
-  { name: 'Writing', href: '#research' },
+  { name: 'Expertise', href: '#expertise' },
+  { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -92,10 +92,10 @@ export default function Navbar() {
             {/* Logo */}
             <a href="/" className="flex items-center gap-2.5 group" aria-label="Home">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-display font-bold text-base shadow-[0_0_0_1px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_0_1px_rgba(37,99,235,0.6),0_0_20px_rgba(37,99,235,0.2)] transition-all duration-300">
-                A
+                M
               </div>
               <span className="font-display font-semibold text-base hidden sm:block text-foreground">
-                Alexander
+                Muhamad Fikri
               </span>
             </a>
 

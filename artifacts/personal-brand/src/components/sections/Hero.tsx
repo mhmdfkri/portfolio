@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowRight, ArrowDown, Upload } from 'lucide-react';
 
 const floatVariant = {
   initial: { y: 0 },
@@ -44,7 +44,7 @@ export default function Hero() {
       />
 
       <div className="container mx-auto px-5 md:px-8 max-w-[1280px] relative z-10 pt-28 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_460px] gap-16 xl:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_38%] gap-16 xl:gap-24 items-center">
 
           {/* ── Left: copy ───────────────────────────────── */}
           <div>
@@ -64,9 +64,20 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#22C55E]" />
               </span>
               <span className="text-[11px] font-medium text-white/60 tracking-wide uppercase">
-                Open to new engagements
+                Open to opportunities
               </span>
             </motion.div>
+
+            {/* Name */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm md:text-base font-medium mb-4"
+              style={{ color: '#94A3B8' }}
+            >
+              AI Enthusiast • Digital Marketing • Project Management • Technical Writer • Educator
+            </motion.p>
 
             {/* Headline */}
             <motion.div
@@ -75,12 +86,13 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               <h1
-                className="font-display font-bold tracking-tight leading-[1.04] mb-8"
+                className="font-display font-bold tracking-tight leading-[1.08] mb-8"
                 style={{ color: '#F8FAFC' }}
               >
-                <span className="block text-[clamp(2.8rem,7vw,5.5rem)]">Building</span>
+                <span className="block text-[clamp(2.5rem,6.5vw,5rem)]">Helping People and</span>
+                <span className="block text-[clamp(2.5rem,6.5vw,5rem)]">Organizations Solve</span>
                 <span
-                  className="block text-[clamp(2.8rem,7vw,5.5rem)]"
+                  className="block text-[clamp(2.5rem,6.5vw,5rem)]"
                   style={{
                     background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
                     WebkitBackgroundClip: 'text',
@@ -88,13 +100,18 @@ export default function Hero() {
                     backgroundClip: 'text',
                   }}
                 >
-                  Digital Growth
+                  Problems Through Strategy,
                 </span>
-                <span className="block text-[clamp(1.5rem,4vw,2.75rem)] font-light mt-2" style={{ color: '#94A3B8' }}>
-                  Through Strategy, Technology
-                </span>
-                <span className="block text-[clamp(1.5rem,4vw,2.75rem)] font-light" style={{ color: '#94A3B8' }}>
-                  &amp; Education.
+                <span
+                  className="block text-[clamp(2.5rem,6.5vw,5rem)]"
+                  style={{
+                    background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  Technology, AI, and Communication.
                 </span>
               </h1>
             </motion.div>
@@ -104,11 +121,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base md:text-lg max-w-[500px] leading-relaxed mb-10"
+              className="text-base md:text-lg max-w-[560px] leading-relaxed mb-10"
               style={{ color: '#94A3B8' }}
             >
-              I bridge the disciplines others keep separate — marketing, AI, project
-              management, and linguistics — to drive outcomes that specialists alone can't reach.
+              I combine expertise in digital marketing, project management, technical documentation,
+              artificial intelligence, and education to create practical solutions that bridge
+              technology and human communication.
             </motion.p>
 
             {/* CTAs */}
@@ -126,11 +144,12 @@ export default function Hero() {
                   boxShadow: '0 0 0 1px rgba(37,99,235,0.4), 0 4px 20px rgba(37,99,235,0.25)',
                 }}
               >
-                View My Work
+                View Projects
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </button>
-              <button
-                onClick={() => handleNav('#contact')}
+              <a
+                href="/cv-muhamad-fikri.pdf"
+                download
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-200 hover:scale-[1.01]"
                 style={{
                   background: 'rgba(255,255,255,0.04)',
@@ -138,50 +157,24 @@ export default function Hero() {
                   color: 'rgba(255,255,255,0.8)',
                 }}
               >
-                Get in touch
-              </button>
-            </motion.div>
-
-            {/* Social proof */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="flex items-center gap-3"
-            >
-              <div className="flex -space-x-2.5">
-                {['S', 'D', 'E', 'M'].map((initial, i) => (
-                  <div
-                    key={i}
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white/80"
-                    style={{
-                      background: `hsl(${210 + i * 30}, 60%, 22%)`,
-                      border: '2px solid #020617',
-                    }}
-                  >
-                    {initial}
-                  </div>
-                ))}
-              </div>
-              <span className="text-sm" style={{ color: '#94A3B8' }}>
-                Trusted by 30+ organizations worldwide
-              </span>
+                Download CV
+              </a>
             </motion.div>
           </div>
 
-          {/* ── Right: portrait card ──────────────────── */}
+          {/* ── Right: portrait frame ──────────────────── */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="relative hidden lg:block"
           >
-            {/* Floating stat — top-left */}
+            {/* Floating credential — top-left */}
             <motion.div
               variants={floatVariant}
               initial="initial"
               animate="animate"
-              className="absolute -left-12 top-12 z-20 px-4 py-3 rounded-xl"
+              className="absolute -left-10 top-10 z-20 px-4 py-3 rounded-xl"
               style={{
                 background: 'rgba(15,23,42,0.9)',
                 border: '1px solid rgba(255,255,255,0.08)',
@@ -189,113 +182,57 @@ export default function Hero() {
                 boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
               }}
             >
-              <div
-                className="text-2xl font-display font-bold leading-none mb-0.5"
-                style={{ color: '#F8FAFC' }}
-              >
-                50<span style={{ color: '#2563EB' }}>+</span>
+              <div className="text-xs font-semibold" style={{ color: '#F8FAFC' }}>
+                Magna Cum Laude
               </div>
               <div className="text-[10px] uppercase tracking-widest font-medium" style={{ color: '#94A3B8' }}>
-                Projects
+                Linguistics
               </div>
             </motion.div>
 
-            {/* Floating stat — bottom-right */}
+            {/* Portrait frame */}
             <motion.div
-              variants={{ initial: { y: 0 }, animate: { y: [8, -8, 8], transition: { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 2 } } }}
+              variants={{
+                initial: { y: 0 },
+                animate: {
+                  y: [-6, 6, -6],
+                  transition: { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1.5 },
+                },
+              }}
               initial="initial"
               animate="animate"
-              className="absolute -right-10 bottom-24 z-20 px-4 py-3 rounded-xl"
+              className="relative aspect-[4/5] rounded-[20px] overflow-hidden"
               style={{
-                background: 'rgba(15,23,42,0.9)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(255,255,255,0.12)',
+                boxShadow: '0 0 0 1px rgba(255,255,255,0.04), 0 40px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(37,99,235,0.04)',
                 backdropFilter: 'blur(12px)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
               }}
             >
-              <div
-                className="text-2xl font-display font-bold leading-none mb-0.5"
-                style={{ color: '#F8FAFC' }}
-              >
-                200<span style={{ color: '#14B8A6' }}>+</span>
-              </div>
-              <div className="text-[10px] uppercase tracking-widest font-medium" style={{ color: '#94A3B8' }}>
-                Students mentored
-              </div>
-            </motion.div>
-
-            {/* Main card */}
-            <div
-              className="relative rounded-2xl overflow-hidden aspect-[4/5]"
-              style={{
-                background: 'linear-gradient(160deg, #111827 0%, #0F172A 50%, #020617 100%)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                boxShadow: '0 0 0 1px rgba(255,255,255,0.04), 0 40px 80px rgba(0,0,0,0.6)',
-              }}
-            >
-              {/* Inner glow */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: 'radial-gradient(ellipse 60% 50% at 50% 20%, rgba(37,99,235,0.12) 0%, transparent 70%)',
-                }}
-              />
-
-              {/* Grid lines inside card */}
-              <div
-                className="absolute inset-0 pointer-events-none opacity-30"
-                style={{
-                  backgroundImage: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
-                  backgroundSize: '48px 48px',
-                }}
-              />
-
-              {/* Abstract figure silhouette */}
-              <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
+              {/* Replace the inner placeholder with an <img /> when you have a real portrait */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 pointer-events-none">
                 <div
-                  className="w-[60%] h-[75%] rounded-t-full"
+                  className="w-16 h-16 rounded-full flex items-center justify-center"
                   style={{
-                    background: 'linear-gradient(180deg, rgba(37,99,235,0.08) 0%, transparent 60%)',
-                    filter: 'blur(32px)',
-                  }}
-                />
-              </div>
-
-              {/* Bottom glass info card */}
-              <div className="absolute inset-x-4 bottom-4">
-                <div
-                  className="p-4 rounded-xl"
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    backdropFilter: 'blur(20px)',
-                    border: '1px solid rgba(255,255,255,0.08)',
+                    background: 'rgba(37,99,235,0.08)',
+                    border: '1px solid rgba(37,99,235,0.2)',
                   }}
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p
-                        className="text-[10px] uppercase tracking-widest font-medium mb-1"
-                        style={{ color: 'rgba(255,255,255,0.35)' }}
-                      >
-                        Current Focus
-                      </p>
-                      <p
-                        className="font-display font-semibold text-sm"
-                        style={{ color: '#F8FAFC' }}
-                      >
-                        AI Workflow Automation
-                      </p>
-                    </div>
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center"
-                      style={{ background: 'rgba(37,99,235,0.15)', border: '1px solid rgba(37,99,235,0.25)' }}
-                    >
-                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                    </div>
-                  </div>
+                  <Upload className="w-7 h-7" style={{ color: '#60A5FA' }} />
                 </div>
+                <p className="font-display font-medium text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                  Professional Portrait
+                </p>
               </div>
-            </div>
+
+              {/* Inner gradient border accent */}
+              <div
+                className="absolute inset-0 pointer-events-none rounded-[20px]"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(37,99,235,0.08) 0%, transparent 40%, rgba(20,184,166,0.06) 100%)',
+                }}
+              />
+            </motion.div>
           </motion.div>
         </div>
       </div>

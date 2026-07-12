@@ -3,10 +3,15 @@ import { motion, useInView } from 'framer-motion';
 import { EXPERTISE } from '@/data/content';
 
 const ICON_GLYPHS: Record<string, string> = {
+  Cpu: '◈',
+  Brain: '◎',
   Megaphone: '↗',
   Kanban: '⊞',
-  Cpu: '◈',
-  GraduationCap: '◎',
+  FileText: '¶',
+  ClipboardList: '☰',
+  GraduationCap: '◉',
+  Users: '◐',
+  MessageCircle: '∞',
   Languages: '∿',
 };
 
@@ -46,7 +51,7 @@ export default function Expertise() {
               color: '#F8FAFC',
             }}
           >
-            Five disciplines.
+            Ten disciplines.
             <br />
             <span style={{ color: '#94A3B8', fontWeight: 400 }}>One integrated approach.</span>
           </motion.h2>
@@ -59,8 +64,8 @@ export default function Expertise() {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.07 + 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group grid grid-cols-12 gap-4 md:gap-8 py-7 md:py-9 cursor-default"
+              transition={{ duration: 0.6, delay: index * 0.05 + 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="group grid grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 cursor-default"
               style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
             >
               {/* Index */}
@@ -69,7 +74,7 @@ export default function Expertise() {
                   className="font-mono text-xs font-medium tabular-nums"
                   style={{ color: 'rgba(255,255,255,0.18)' }}
                 >
-                  0{index + 1}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
 

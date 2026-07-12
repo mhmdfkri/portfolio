@@ -1,45 +1,65 @@
-# [Project name]
+# Personal Branding Website — Muhamad Fikri
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium single-page personal branding website for Muhamad Fikri, a multidisciplinary professional at the intersection of AI, digital marketing, project management, technical writing, education, and communication.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/personal-brand run dev` — run the web app (requires `PORT` and `BASE_PATH` env vars)
+- `PORT=3000 BASE_PATH=/ pnpm --filter @workspace/personal-brand run build` — production build
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env for this artifact: `PORT`, `BASE_PATH` (e.g., `PORT=3000 BASE_PATH=/`)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- React 19 + Vite + TypeScript
+- Tailwind CSS v4 with custom `@theme inline` tokens
+- Framer Motion for scroll and entrance animations
+- react-hook-form + zod for contact form validation
+- lucide-react for icons
+- embla-carousel-react (no longer used on this page; installed in workspace)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/personal-brand/index.html` — page shell, dark-mode init script, SEO meta, JSON-LD
+- `artifacts/personal-brand/src/pages/Home.tsx` — section layout and order
+- `artifacts/personal-brand/src/data/content.ts` — single source of truth for all personal content (expertise, projects, skills, certifications, timeline, etc.)
+- `artifacts/personal-brand/src/components/sections/` — one file per section
+- `artifacts/personal-brand/src/components/layout/` — Navbar and Footer
+- `artifacts/personal-brand/src/index.css` — Tailwind v4 setup, custom utilities, chip styles, grid backgrounds
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Dark mode is applied to the `<html>` element via an inline script in `index.html` (default dark). The theme toggle in Navbar updates the same class and persists to `localStorage`.
+- Content is centralized in `src/data/content.ts` so personal details, certifications, and projects are easy to update without touching components.
+- All paid-service / package language was removed; dedicated competency sections replaced the old Services and Metrics sections.
+- The contact form currently submits to `console.log` with a simulated delay; a real backend integration can replace `onSubmit` in `Contact.tsx` later.
+- CV download link in Hero points to `/cv-muhamad-fikri.pdf` — upload a real PDF to the `public` folder and update the path if needed.
+- The hero portrait is a styled placeholder container. Replace the inner placeholder with an `<img>` tag when a real portrait is available.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Hero with portrait frame, headline, subheadline, and CTAs.
+- About section based on real academic and professional background.
+- Expertise, Skills, Certifications, and Timeline.
+- Realistic placeholder projects with challenge, solution, role, technologies, outcomes, and lessons.
+- Dedicated sections: Teaching & Mentoring, Technical Writing, Digital Marketing, Project Management, AI & Technology.
+- Contact form with validation and direct links.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Keep the existing dark-mode-first, premium visual identity.
+- Do not redesign the site; update content and structure to reflect the real CV.
+- Muhamad Fikri is the correct name across the site.
+- The portrait and CV are placeholders until real assets are uploaded.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `vite.config.ts` requires `PORT` and `BASE_PATH` environment variables for both dev and build.
+- Tailwind v4 does not support `@apply` for custom utility classes defined in the same file; inline the CSS properties directly.
+- The `SKILLS` data shape must be an array of `{ category, description, items }` objects because `Skills.tsx` iterates with `.map()`.
+- Avoid putting `class="dark"` on a React wrapper div; it must live on `<html>` for the toggle to work.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+- See `.local/skills/react-vite` for React + Vite conventions on Replit.

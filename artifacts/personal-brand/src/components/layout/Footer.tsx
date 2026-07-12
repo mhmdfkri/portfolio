@@ -1,17 +1,17 @@
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 
 const SOCIAL = [
-  { icon: Linkedin, href: 'https://linkedin.com/in/alexander', label: 'LinkedIn' },
-  { icon: Github, href: 'https://github.com/alexander', label: 'GitHub' },
-  { icon: Twitter, href: 'https://twitter.com/alexander', label: 'X / Twitter' },
-  { icon: Mail, href: 'mailto:hello@alexander.dev', label: 'Email' },
+  { icon: Linkedin, href: 'https://linkedin.com/in/muhamadfikri', label: 'LinkedIn' },
+  { icon: Github, href: 'https://github.com/muhamadfikri', label: 'GitHub' },
+  { icon: Twitter, href: 'https://twitter.com/muhamadfikri', label: 'X / Twitter' },
+  { icon: Mail, href: 'mailto:hello@muhamadfikri.dev', label: 'Email' },
 ];
 
 const NAV = [
   { name: 'About', href: '#about' },
   { name: 'Work', href: '#projects' },
-  { name: 'Services', href: '#services' },
-  { name: 'Writing', href: '#research' },
+  { name: 'Expertise', href: '#expertise' },
+  { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -46,16 +46,16 @@ export default function Footer() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-display font-bold text-base"
                 style={{ background: 'linear-gradient(135deg, #2563EB, #14B8A6)' }}
               >
-                A
+                M
               </div>
               <span className="font-display font-semibold text-base" style={{ color: '#F8FAFC' }}>
-                Alexander
+                Muhamad Fikri
               </span>
             </div>
             <p className="text-sm max-w-xs" style={{ color: '#94A3B8' }}>
-              Strategy, Technology &amp; Education.
+              AI, Digital Marketing, Project Management, Technical Writing & Education.
               <br />
-              Building digital growth that lasts.
+              Bridging technology and human communication.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
         >
           <p className="text-xs" style={{ color: 'rgba(148,163,184,0.5)' }}>
-            &copy; {new Date().getFullYear()} Alexander. All rights reserved.
+            &copy; {new Date().getFullYear()} Muhamad Fikri. All rights reserved.
           </p>
           <p className="text-xs" style={{ color: 'rgba(148,163,184,0.35)' }}>
             Designed with precision. Built to last.

@@ -1,0 +1,380 @@
+You are now revising my existing portfolio website.
+
+DO NOT redesign the entire website.
+
+Keep the current visual identity, design system, animations, spacing, components, and color palette.
+
+Instead, revise the website so it accurately reflects my real background and CV.
+
+====================================================
+HERO SECTION
+====================================================
+
+The hero section must include a professional portrait frame.
+
+Reserve approximately 35–40% of the hero layout for my photo.
+
+The photo should appear inside a premium portrait container.
+
+Requirements:
+
+• Rounded corners (20px)
+• Elegant border
+• Soft shadow
+• Glassmorphism frame
+• Subtle floating animation
+• Responsive
+• Image placeholder with aspect ratio 4:5
+• Easy to replace later with my real portrait
+
+Do NOT use a circular avatar.
+
+The portrait should immediately establish a professional personal brand.
+
+Beside the portrait, introduce me as:
+
+Muhamad Fikri
+
+AI Enthusiast • Digital Marketing • Project Management • Technical Writer • Educator
+
+Headline:
+
+Helping People and Organizations Solve Problems Through Strategy, Technology, AI, and Communication.
+
+Subheadline:
+
+I combine expertise in digital marketing, project management, technical documentation, artificial intelligence, and education to create practical solutions that bridge technology and human communication.
+
+Primary CTA
+
+View Projects
+
+Secondary CTA
+
+Download CV
+
+====================================================
+ABOUT
+====================================================
+
+Rewrite the About section based on my real background.
+
+Mention:
+
+Magna Cum Laude graduate in Linguistics from Universitas Padjadjaran.
+
+Strong interest in AI, Machine Learning, Digital Marketing, Project Management, Technical Writing, Education, and Communication.
+
+Passionate about lifelong learning.
+
+Able to translate complex technical concepts into understandable information.
+
+Enjoy building systems, documenting processes, teaching people, and solving problems.
+
+====================================================
+EXPERTISE
+====================================================
+
+Replace generic expertise with:
+
+Artificial Intelligence
+
+Machine Learning
+
+Digital Marketing
+
+Project Management
+
+Technical Writing
+
+Documentation
+
+Education
+
+Training
+
+Communication
+
+Linguistics
+
+====================================================
+PROJECTS
+====================================================
+
+Use projects that represent my actual expertise.
+
+Create realistic placeholder projects based on:
+
+Machine Learning System
+
+Digital Marketing Campaign
+
+Project Management Dashboard
+
+Documentation Standardization
+
+AI Automation
+
+Educational Platform
+
+Every project should include:
+
+Challenge
+
+Solution
+
+My Role
+
+Technology
+
+Outcome
+
+Lessons Learned
+
+====================================================
+SKILLS
+====================================================
+
+Update skill categories.
+
+Artificial Intelligence
+
+Machine Learning
+
+Python
+
+Cloud Computing
+
+Prompt Engineering
+
+Digital Marketing
+
+SEO
+
+Social Media
+
+Project Management
+
+Agile
+
+Documentation
+
+Technical Writing
+
+Public Speaking
+
+Communication
+
+Research
+
+====================================================
+CERTIFICATIONS
+====================================================
+
+Highlight my major certifications.
+
+Google Project Management Professional
+
+BNSP Digital Marketing
+
+BNSP Social Media Marketing Optimization
+
+Machine Learning
+
+Deep Learning
+
+AWS Cloud
+
+Microsoft Azure AI
+
+Spec-Driven Development
+
+Python
+
+Google AI
+
+Display them as modern premium certification cards.
+
+====================================================
+TIMELINE
+====================================================
+
+Include milestones such as:
+
+Universitas Padjadjaran
+
+Magna Cum Laude
+
+Leadership Programs
+
+Teaching & Facilitator Experience
+
+Project Management Certification
+
+Digital Marketing Certification
+
+AI & Machine Learning Learning Journey
+
+====================================================
+TEACHING
+====================================================
+
+Create a dedicated Teaching & Mentoring section.
+
+Mention:
+
+Facilitator
+
+Assistant Lecturer
+
+Workshop
+
+Teaching
+
+Knowledge Sharing
+
+Learning Philosophy
+
+====================================================
+TECHNICAL WRITING
+====================================================
+
+Add a dedicated section explaining:
+
+Documentation
+
+Standard Operating Procedures
+
+Proposal Writing
+
+Terms of Reference
+
+Minutes
+
+Reports
+
+Technical Documentation
+
+AI-assisted Documentation
+
+====================================================
+DIGITAL MARKETING
+====================================================
+
+Highlight competencies such as:
+
+Content Strategy
+
+SEO
+
+Social Media
+
+Campaign Planning
+
+Analytics
+
+Brand Communication
+
+====================================================
+PROJECT MANAGEMENT
+====================================================
+
+Highlight:
+
+Planning
+
+Execution
+
+Risk Management
+
+Stakeholder Communication
+
+Agile
+
+Documentation
+
+====================================================
+AI & TECHNOLOGY
+====================================================
+
+Create a dedicated section showcasing:
+
+Machine Learning
+
+Deep Learning
+
+Prompt Engineering
+
+Cloud Computing
+
+Generative AI
+
+Automation
+
+MLOps
+
+====================================================
+PHOTO
+====================================================
+
+Create a professional image placeholder.
+
+Display text:
+
+"Professional Portrait"
+
+Include a subtle upload icon.
+
+The frame should be visually attractive even before the image is uploaded.
+
+====================================================
+REMOVE
+====================================================
+
+Remove any generic freelancer wording.
+
+Remove fake client statistics.
+
+Remove pricing packages.
+
+Remove lorem ipsum.
+
+Remove fake company logos.
+
+====================================================
+KEEP
+====================================================
+
+Keep:
+
+Design language
+
+Dark mode
+
+Animations
+
+Typography
+
+Navigation
+
+Responsive layout
+
+Modern UI
+
+Premium look
+
+====================================================
+GOAL
+====================================================
+
+After the revision, the website should immediately communicate that I am a multidisciplinary professional specializing in:
+
+• Artificial Intelligence
+• Machine Learning
+• Digital Marketing
+• Project Management
+• Technical Writing
+• Education
+• Communication
+
+The website should feel like the personal website of someone preparing for a career in technology, AI, education, and digital transformation—not just a generic portfolio.

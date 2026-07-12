@@ -12,9 +12,9 @@ const fadeUp = {
 };
 
 const PILLARS = [
-  { label: 'Precision', body: 'Ideas are cheap. Structured, methodical execution that delivers measurable results — that is where I focus.' },
-  { label: 'Cross-pollination', body: 'A linguistic framework can improve an AI prompt. A marketing concept can solve a project management bottleneck. I build bridges between silos.' },
-  { label: 'Long-term thinking', body: 'I avoid chasing trends. I leverage emerging technology to build scalable systems that compound in value over time.' },
+  { label: 'Lifelong learning', body: 'I believe the most valuable skill is the ability to keep learning. Every project is a chance to deepen my understanding of technology, people, and systems.' },
+  { label: 'Translation', body: 'I translate complex technical concepts into clear, understandable information — whether in documentation, teaching, or cross-functional collaboration.' },
+  { label: 'Systems thinking', body: 'I enjoy building systems, documenting processes, and solving problems that sit at the intersection of strategy, technology, and human communication.' },
 ];
 
 export default function About() {
@@ -57,7 +57,7 @@ export default function About() {
               color: '#F8FAFC',
             }}
           >
-            Connecting the dots between{' '}
+            A multidisciplinary professional preparing for a career at the intersection of{' '}
             <span
               style={{
                 background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
@@ -66,9 +66,9 @@ export default function About() {
                 backgroundClip: 'text',
               }}
             >
-              technology, strategy,
+              technology, AI, education,
             </span>{' '}
-            and human behaviour.
+            and digital transformation.
           </motion.h2>
         </div>
 
@@ -82,15 +82,14 @@ export default function About() {
             className="space-y-6"
           >
             <p className="text-lg md:text-xl font-light leading-relaxed" style={{ color: '#94A3B8' }}>
-              I'm a multidisciplinary strategist who thrives where complex domains overlap.
-              With a background spanning digital marketing, project management, and linguistics,
-              I don't just see one side of a problem — I see the entire system.
+              I am a Magna Cum Laude graduate in Linguistics from Universitas Padjadjaran with a
+              strong interest in AI, machine learning, digital marketing, project management,
+              technical writing, education, and communication.
             </p>
             <p className="text-base leading-relaxed" style={{ color: '#94A3B8' }}>
-              My path began in marketing, where I learned how to communicate value.
-              It evolved into project management, where I learned how to deliver that value efficiently.
-              Today, I leverage AI and automation to scale that delivery across global markets and
-              help organizations work at a fundamentally different level of output.
+              My academic background in language and communication shapes how I approach every
+              domain I enter. It helps me translate complex technical concepts into understandable
+              information, design clearer documentation, and communicate across disciplines.
             </p>
           </motion.div>
 
@@ -102,10 +101,11 @@ export default function About() {
             className="space-y-6"
           >
             <p className="text-base leading-relaxed" style={{ color: '#94A3B8' }}>
-              Beyond consulting, I dedicate significant time to teaching — guest lectures,
-              corporate workshops, and 1-on-1 mentorship. I believe that the most innovative
-              organizations are those that invest as much in growing their people as in
-              growing their systems.
+              I am passionate about lifelong learning. I enjoy building systems, documenting
+              processes, teaching people, and solving problems that bridge technology and human
+              communication. Whether I am working on a machine learning project, designing a
+              marketing campaign, or standardizing documentation, I focus on creating practical,
+              lasting value.
             </p>
             {/* Quote */}
             <div
@@ -113,11 +113,10 @@ export default function About() {
               style={{ borderLeft: '2px solid rgba(37,99,235,0.5)' }}
             >
               <p className="font-display font-medium text-lg italic" style={{ color: '#F8FAFC' }}>
-                "The best way to solidify your own understanding of a complex system
-                is to teach it to someone else."
+                "The best way to understand something deeply is to explain it simply to someone else."
               </p>
               <p className="mt-3 text-xs uppercase tracking-widest font-medium" style={{ color: '#94A3B8' }}>
-                Teaching Philosophy
+                Learning Philosophy
               </p>
             </div>
           </motion.div>

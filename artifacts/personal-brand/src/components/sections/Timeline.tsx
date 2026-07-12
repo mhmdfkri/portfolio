@@ -6,6 +6,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   Work: '#2563EB',
   Teaching: '#14B8A6',
   Education: '#F59E0B',
+  Certification: '#8B5CF6',
+  Learning: '#EC4899',
+  Experience: '#10B981',
 };
 
 export default function Timeline() {
@@ -43,7 +46,7 @@ export default function Timeline() {
               color: '#F8FAFC',
             }}
           >
-            The path that got here.
+            The journey so far.
           </motion.h2>
         </div>
 

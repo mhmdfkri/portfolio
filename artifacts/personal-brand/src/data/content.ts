@@ -1,248 +1,266 @@
 export const EXPERTISE = [
   {
+    title: "Artificial Intelligence",
+    icon: "Cpu",
+    description: "Applying AI to solve real-world problems, from intelligent automation to generative workflows that augment human decision-making.",
+    skills: ["Machine Learning", "Deep Learning", "Prompt Engineering", "Generative AI", "Automation"]
+  },
+  {
+    title: "Machine Learning",
+    icon: "Brain",
+    description: "Building and interpreting data-driven models that turn raw information into actionable predictions and insights.",
+    skills: ["Python", "TensorFlow", "Scikit-learn", "Model Training", "Data Analysis"]
+  },
+  {
     title: "Digital Marketing",
     icon: "Megaphone",
-    description: "Driving sustainable growth through integrated digital strategies and data-driven campaigns that connect with real audiences.",
-    skills: ["SEO", "SEM", "Content Strategy", "Analytics", "Performance Marketing", "Email Marketing"]
+    description: "Designing audience-centric campaigns that combine creative storytelling with measurable performance and organic growth.",
+    skills: ["SEO", "Social Media", "Content Strategy", "Analytics", "Campaign Planning"]
   },
   {
     title: "Project Management",
     icon: "Kanban",
-    description: "Orchestrating complex initiatives from conception to flawless execution — on time, within scope, and without surprises.",
-    skills: ["Agile", "Scrum", "Sprint Planning", "Risk Management", "Stakeholder Communication"]
+    description: "Delivering initiatives end-to-end with clear planning, stakeholder alignment, and adaptive execution under uncertainty.",
+    skills: ["Agile", "Scrum", "Planning", "Risk Management", "Stakeholder Communication"]
   },
   {
-    title: "Technology & AI",
-    icon: "Cpu",
-    description: "Leveraging AI and automation to eliminate bottlenecks and scale operational output without scaling headcount.",
-    skills: ["Machine Learning", "Workflow Automation", "Prompt Engineering", "API Integration", "AI Strategy"]
+    title: "Technical Writing",
+    icon: "FileText",
+    description: "Translating complex technical ideas into clear, structured documentation that teams can actually use and trust.",
+    skills: ["Documentation", "SOPs", "Proposals", "Reports", "Technical Documentation"]
   },
   {
-    title: "Education & Mentoring",
+    title: "Documentation",
+    icon: "ClipboardList",
+    description: "Creating standardized, maintainable records and processes that reduce friction and preserve institutional knowledge.",
+    skills: ["SOPs", "Minutes", "Terms of Reference", "Wikis", "AI-assisted Documentation"]
+  },
+  {
+    title: "Education",
     icon: "GraduationCap",
-    description: "Empowering teams and individuals through structured learning designed to create lasting capability, not just awareness.",
-    skills: ["Curriculum Design", "Workshop Facilitation", "Executive Coaching", "Public Speaking", "Learning Design"]
+    description: "Designing learning experiences that make difficult concepts accessible and help people build lasting capability.",
+    skills: ["Facilitation", "Curriculum Development", "Public Speaking", "Mentoring", "Assessment"]
   },
   {
-    title: "Linguistics & Communication",
+    title: "Training",
+    icon: "Users",
+    description: "Running practical, hands-on sessions that translate theory into skills people can apply immediately.",
+    skills: ["Workshops", "Corporate Training", "Onboarding", "Knowledge Sharing", "Learning Design"]
+  },
+  {
+    title: "Communication",
+    icon: "MessageCircle",
+    description: "Crafting messages that bridge technical and non-technical audiences across cultures, channels, and contexts.",
+    skills: ["Public Speaking", "Stakeholder Communication", "Presentation", "Interpersonal Communication", "Cross-functional Collaboration"]
+  },
+  {
+    title: "Linguistics",
     icon: "Languages",
-    description: "Bridging cultural and linguistic gaps to ensure that the right message reaches the right audience with full impact.",
-    skills: ["Multilingual Communication", "Cross-cultural Strategy", "Technical Writing", "Copywriting"]
-  }
-];
-
-export const SERVICES = [
-  {
-    title: "Digital Marketing Strategy",
-    description: "Comprehensive go-to-market plans designed to capture market share and drive sustainable growth across channels.",
-    deliverables: ["Market Audit", "Channel Strategy", "KPI Framework", "Campaign Roadmap"],
-    idealClients: "Startups, Mid-Market B2B",
-  },
-  {
-    title: "SEO Consulting",
-    description: "Technical and content-led search engine optimization to establish organic dominance and reduce paid dependence.",
-    deliverables: ["Technical Audit", "Keyword Strategy", "Content Plan", "Link Building"],
-    idealClients: "E-commerce, SaaS, Publishers",
-  },
-  {
-    title: "Project Management",
-    description: "End-to-end management of critical digital initiatives. Bringing clarity and process to ambiguous, high-stakes work.",
-    deliverables: ["Project Charter", "Sprint Planning", "Risk Mitigation", "Post-Mortem Analysis"],
-    idealClients: "Agencies, Enterprise Teams",
-  },
-  {
-    title: "AI Workflow Automation",
-    description: "Integrating AI tools to eliminate repetitive tasks and dramatically increase your team's effective output capacity.",
-    deliverables: ["Process Audit", "Tool Selection", "Automated Workflows", "Custom Prompt Library"],
-    idealClients: "Agencies, Operations Teams",
-  },
-  {
-    title: "Corporate Training",
-    description: "Customized workshops on digital tools, methodologies, and leadership that create measurable capability change.",
-    deliverables: ["Curriculum Design", "Interactive Sessions", "Takeaway Materials", "Post-Training Assessment"],
-    idealClients: "Corporate L&D, Growth-Stage Startups",
-  },
-  {
-    title: "Private Mentoring",
-    description: "1-on-1 guidance for professionals accelerating their careers at the intersection of technology and strategy.",
-    deliverables: ["Goal Mapping", "Bi-weekly Calls", "Skill Assessments", "Career Roadmapping"],
-    idealClients: "Mid-level Professionals, Career Transitioners",
+    description: "Using language science to understand how people interpret meaning, structure information, and communicate effectively.",
+    skills: ["Language Analysis", "Communication Theory", "Multilingual Communication", "Discourse Analysis", "Sociolinguistics"]
   }
 ];
 
 export const SKILLS = [
   {
-    category: "Programming & Tech",
-    description: "Full-stack capability with emphasis on the modern JavaScript ecosystem and API-first architecture.",
-    items: ["React", "TypeScript", "Node.js", "Python", "SQL", "REST APIs", "Git", "Tailwind CSS", "Next.js"]
+    category: "AI & Technology",
+    description: "Hands-on experience with modern AI, machine learning, and cloud-based tooling.",
+    items: ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Python", "Cloud Computing", "Prompt Engineering", "Generative AI", "Automation", "MLOps"]
   },
   {
-    category: "Marketing Tools",
-    description: "Industry-standard tools for measurement, automation, and creative output across the full marketing stack.",
-    items: ["Google Analytics 4", "HubSpot", "Ahrefs", "SEMrush", "Figma", "Mailchimp", "Looker Studio", "Meta Ads Manager"]
+    category: "Digital Marketing",
+    description: "Integrated marketing capabilities spanning content, search, social, and analytics.",
+    items: ["Digital Marketing", "SEO", "Social Media", "Content Strategy", "Campaign Planning", "Analytics", "Brand Communication"]
   },
   {
     category: "Project Management",
-    description: "Planning, tracking, and delivery tools used in Agile and hybrid environments at scale.",
-    items: ["Jira", "Linear", "Notion", "Asana", "Confluence", "Miro", "Slack", "Agile/Scrum"]
+    description: "Agile and hybrid delivery skills for planning, execution, and stakeholder alignment.",
+    items: ["Project Management", "Agile", "Scrum", "Planning", "Execution", "Risk Management", "Stakeholder Communication", "Documentation"]
   },
   {
-    category: "AI & Automation",
-    description: "Cutting-edge AI tools and automation platforms for building intelligent workflows and content pipelines.",
-    items: ["ChatGPT", "Claude", "Midjourney", "Cursor", "Zapier", "Make (Integromat)", "OpenAI API", "Anthropic API"]
-  },
-  {
-    category: "Languages",
-    description: "Communicating across cultures and markets in multiple languages with professional-grade fluency.",
-    items: ["English (Native)", "Spanish (Fluent)", "Japanese (Conversational)", "French (Basic)"]
+    category: "Writing & Communication",
+    description: "Technical and professional communication across documentation, proposals, presentations, and teaching.",
+    items: ["Technical Writing", "Documentation", "SOPs", "Proposal Writing", "Reports", "Minutes", "Public Speaking", "Communication", "Research"]
   }
 ];
 
 export const PROJECTS = [
   {
-    title: "Global E-Commerce Expansion",
-    category: "Digital Strategy",
-    image: "/attached_assets/generated_images/ecommerce-dash.png",
-    challenge: "A mid-market retailer needed to expand into 3 new European markets simultaneously without inflating their customer acquisition cost (CAC).",
-    solution: "Developed a localized performance marketing strategy leveraging AI-translated ad copy and automated budget allocation across markets.",
-    role: "Lead Strategist",
-    technologies: ["Google Ads", "Shopify", "Looker Studio", "Phrase"],
-    timeline: "6 Months",
-    results: ["+140% YoY Revenue", "-22% CAC", "Launched in 3 markets simultaneously"],
-    lessons: "Localization is more than translation — it requires deep cultural adaptation."
+    title: "Machine Learning System",
+    category: "AI & Machine Learning",
+    challenge: "A dataset with complex patterns needed to be transformed into a predictive model that non-technical stakeholders could trust and act upon.",
+    solution: "Built an end-to-end ML pipeline using Python and Scikit-learn, from data preprocessing and feature engineering to model evaluation and clear reporting.",
+    role: "ML Engineer & Data Interpreter",
+    technologies: ["Python", "Scikit-learn", "Pandas", "Jupyter", "Matplotlib"],
+    timeline: "3 Months",
+    results: ["Trained and evaluated multiple models", "Delivered interpretable performance metrics", "Created reusable preprocessing pipeline"],
+    lessons: "A model is only useful when the people using it understand what it is doing and why."
   },
   {
-    title: "AI-Powered Content Engine",
-    category: "Technology & AI",
-    image: "/attached_assets/generated_images/ai-workflow.png",
-    challenge: "A B2B SaaS company was struggling to maintain a consistent publishing schedule due to resource constraints.",
-    solution: "Architected a custom content generation workflow using GPT-4, Zapier, and Webflow API to draft, review, and publish technical documentation at scale.",
-    role: "AI Workflow Architect",
-    technologies: ["OpenAI API", "Zapier", "Webflow", "Airtable"],
-    timeline: "8 Weeks",
-    results: ["10x Content Output", "Saved 40 hrs/week", "Maintained editorial quality standards"],
-    lessons: "Human-in-the-loop is essential for preserving brand voice in AI pipelines."
+    title: "Digital Marketing Campaign",
+    category: "Digital Marketing",
+    challenge: "A brand needed to increase awareness and engagement without relying entirely on paid media spend.",
+    solution: "Designed an integrated campaign combining SEO, content strategy, and organic social touchpoints, supported by clear KPIs and iterative optimization.",
+    role: "Digital Marketing Strategist",
+    technologies: ["Google Analytics", "SEO Tools", "Content Calendar", "Social Media Platforms"],
+    timeline: "2 Months",
+    results: ["Improved content discoverability", "Stronger audience engagement", "Data-informed campaign decisions"],
+    lessons: "Consistent messaging and measurement matter more than chasing every channel."
   },
   {
-    title: "Enterprise Agile Transformation",
+    title: "Project Management Dashboard",
     category: "Project Management",
-    image: "/attached_assets/generated_images/agile-board.png",
-    challenge: "A legacy financial institution needed to modernize their product delivery methodology to remain competitive against digital-native challengers.",
-    solution: "Designed and implemented a custom Agile framework, training 50+ team members and establishing new PMO standards that stuck.",
-    role: "Agile Coach & PMO Lead",
-    technologies: ["Jira", "Confluence", "Miro"],
-    timeline: "12 Months",
-    results: ["30% Faster Time-to-Market", "Improved team morale scores", "Standardized cross-team reporting"],
-    lessons: "Transformation is 80% cultural shift and 20% process change."
+    challenge: "A team struggled with scattered task tracking, unclear priorities, and delayed stakeholder updates.",
+    solution: "Designed a lightweight dashboard and workflow using Agile principles to centralize tasks, visualize progress, and automate status reporting.",
+    role: "Project Manager & Workflow Designer",
+    technologies: ["Notion", "Jira", "Google Sheets", "Miro"],
+    timeline: "1 Month",
+    results: ["Centralized task visibility", "Reduced status-update overhead", "Improved sprint planning"],
+    lessons: "The best tool is the one the team actually uses every day."
+  },
+  {
+    title: "Documentation Standardization",
+    category: "Technical Writing",
+    challenge: "Internal documentation was inconsistent, hard to find, and difficult for new team members to follow.",
+    solution: "Developed a documentation framework with standardized templates, naming conventions, and a central knowledge base structure.",
+    role: "Technical Writer & Documentation Lead",
+    technologies: ["Notion", "Markdown", "Google Docs", "Confluence"],
+    timeline: "6 Weeks",
+    results: ["Standardized SOP and report templates", "Reduced onboarding time", "Improved knowledge retention"],
+    lessons: "Good documentation is a product, not an afterthought."
+  },
+  {
+    title: "AI Automation",
+    category: "AI & Technology",
+    challenge: "Repetitive manual tasks were consuming time that could be redirected toward higher-value analysis and decision-making.",
+    solution: "Created AI-assisted automation workflows using prompt engineering and no-code/low-code tools to accelerate drafting, summarization, and classification.",
+    role: "AI Automation Designer",
+    technologies: ["OpenAI API", "Python", "Zapier", "Make"],
+    timeline: "4 Weeks",
+    results: ["Automated repetitive drafting tasks", "Faster content processing", "Reusable prompt library"],
+    lessons: "Automation works best when paired with human judgment and quality checks."
+  },
+  {
+    title: "Educational Platform",
+    category: "Education",
+    challenge: "Learners needed a structured way to build skills asynchronously while still feeling guided and supported.",
+    solution: "Designed a modular learning path with clear objectives, practical exercises, and assessment checkpoints to track progress.",
+    role: "Learning Designer & Facilitator",
+    technologies: ["Notion", "Google Classroom", "Canva", "Mentimeter"],
+    timeline: "2 Months",
+    results: ["Structured learner journey", "Improved completion clarity", "Reusable module templates"],
+    lessons: "Learners progress when the path is clear and the relevance is obvious."
   }
 ];
 
 export const TIMELINE = [
   {
-    year: "2023 — Present",
-    title: "Director of Digital Strategy",
-    organization: "Nexus Innovation Group",
-    description: "Leading a cross-functional team of 15+ in delivering high-impact digital transformations for Fortune 500 clients across North America and Europe.",
-    category: "Work"
+    year: "2024 — Present",
+    title: "AI & Machine Learning Learning Journey",
+    organization: "Self-Directed & Certified Programs",
+    description: "Continuously building practical skills in machine learning, deep learning, prompt engineering, and cloud AI services through hands-on projects and certifications.",
+    category: "Learning"
   },
   {
-    year: "2021 — 2023",
-    title: "Senior Product Manager",
-    organization: "TechFlow Solutions",
-    description: "Spearheaded the development of an AI-driven analytics dashboard. Managed the full product lifecycle from ideation through launch and iteration.",
-    category: "Work"
+    year: "2023",
+    title: "Digital Marketing Certification",
+    organization: "BNSP & Google Digital Marketing",
+    description: "Earned professional certification in digital marketing and social media marketing optimization, validating campaign strategy and analytics capabilities.",
+    category: "Certification"
   },
   {
-    year: "2020",
-    title: "Guest Lecturer",
-    organization: "State University",
-    description: "Designed and delivered a 12-week course on Modern Digital Marketing & Analytics for final-year students. 94% satisfaction rating.",
+    year: "2022",
+    title: "Project Management Certification",
+    organization: "Google Project Management Professional",
+    description: "Completed the Google Project Management Professional certificate, strengthening skills in Agile, risk management, and stakeholder communication.",
+    category: "Certification"
+  },
+  {
+    year: "2021 — Present",
+    title: "Teaching & Facilitator Experience",
+    organization: "Universities, Workshops, Training Sessions",
+    description: "Facilitated workshops, served as assistant lecturer, and led knowledge-sharing sessions on digital tools, project management, and communication.",
     category: "Teaching"
   },
   {
-    year: "2018 — 2021",
-    title: "Digital Marketing Lead",
-    organization: "GrowthWave Agency",
-    description: "Managed a $5M annual ad spend portfolio. Implemented automation scripts that improved ROAS by 35% while reducing manual reporting time by 60%.",
-    category: "Work"
+    year: "2020",
+    title: "Leadership Programs",
+    organization: "Student & Organizational Leadership",
+    description: "Participated in leadership development programs that shaped my approach to collaboration, communication, and leading initiatives without relying on authority.",
+    category: "Experience"
   },
   {
-    year: "2018",
-    title: "MSc Information Technology",
-    organization: "Tech Institute of Global Studies",
-    description: "Graduated with Honors. Thesis on the integration of machine learning in consumer behavior analysis — cited in 3 subsequent academic papers.",
+    year: "2016 — 2020",
+    title: "Magna Cum Laude",
+    organization: "Universitas Padjadjaran",
+    description: "Graduated Magna Cum Laude in Linguistics, building a strong foundation in communication, language analysis, and research methodology.",
     category: "Education"
   }
 ];
 
 export const CERTIFICATIONS = [
-  {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    date: "2023",
-    icon: "Cloud"
-  },
-  {
-    title: "Certified ScrumMaster (CSM)",
-    issuer: "Scrum Alliance",
-    date: "2022",
-    icon: "Users"
-  },
-  {
-    title: "HubSpot Marketing Software",
-    issuer: "HubSpot Academy",
-    date: "2021",
-    icon: "Megaphone"
-  },
-  {
-    title: "Google Analytics Certification",
-    issuer: "Google",
-    date: "2021",
-    icon: "BarChart"
-  }
+  { title: "Google Project Management Professional", issuer: "Google", date: "2022", icon: "Kanban" },
+  { title: "BNSP Digital Marketing", issuer: "BNSP", date: "2023", icon: "Megaphone" },
+  { title: "BNSP Social Media Marketing Optimization", issuer: "BNSP", date: "2023", icon: "Share2" },
+  { title: "Machine Learning", issuer: "Coursera / Stanford Online", date: "2024", icon: "Brain" },
+  { title: "Deep Learning", issuer: "DeepLearning.AI", date: "2024", icon: "Cpu" },
+  { title: "AWS Cloud", issuer: "Amazon Web Services", date: "2024", icon: "Cloud" },
+  { title: "Microsoft Azure AI", issuer: "Microsoft", date: "2024", icon: "Bot" },
+  { title: "Spec-Driven Development", issuer: "OpenAPI / API Academy", date: "2024", icon: "FileCode" },
+  { title: "Python", issuer: "Programming Certification Program", date: "2024", icon: "Code" },
+  { title: "Google AI", issuer: "Google", date: "2024", icon: "Sparkles" }
 ];
 
-export const RESEARCH_ARTICLES = [
-  {
-    title: "The Future of AI in Project Management",
-    category: "AI & Technology",
-    excerpt: "How generative AI is moving beyond simple task automation toward predictive risk management and intelligent resource allocation.",
-    readTime: "8 min",
-    date: "Oct 2023"
-  },
-  {
-    title: "Linguistic Patterns in High-Converting Ad Copy",
-    category: "Marketing & Linguistics",
-    excerpt: "An analysis of 10,000 top-performing Facebook ads reveals surprising syntactic choices that reliably drive action across demographics.",
-    readTime: "12 min",
-    date: "Jun 2023"
-  },
-  {
-    title: "Rethinking the Agency Model for 2025",
-    category: "Business Strategy",
-    excerpt: "Why the traditional retainer model is breaking down under market pressure, and how productized services are filling the gap.",
-    readTime: "6 min",
-    date: "Jan 2023"
-  }
+export const TEACHING = [
+  { title: "Facilitator", description: "Led interactive sessions that guide participants from concept to practical application." },
+  { title: "Assistant Lecturer", description: "Supported university courses by preparing materials, mentoring students, and facilitating discussions." },
+  { title: "Workshop", description: "Designed and delivered focused workshops on digital tools, AI literacy, and project management." },
+  { title: "Teaching", description: "Created structured lessons that make complex topics accessible and relevant to learners." },
+  { title: "Knowledge Sharing", description: "Regularly share insights, frameworks, and lessons learned with peers and communities." },
+  { title: "Learning Philosophy", description: "Believe the best learning happens when people understand the why, not just the how." }
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote: "A rare combination of strategic vision and tactical execution. Alexander does not just tell you what to do — he builds the systems to make it happen and sticks around to make sure they work.",
-    author: "Sarah Jenkins",
-    title: "CMO",
-    organization: "FinTech Innovators"
-  },
-  {
-    quote: "The AI workflow implementation saved our content team 40 hours a week. It felt like magic, but it was backed by rigorous process engineering and deep knowledge of our actual constraints.",
-    author: "David Chen",
-    title: "VP of Operations",
-    organization: "ScaleUp SaaS"
-  },
-  {
-    quote: "One of the most effective educators I have encountered. He has a unique ability to distill complex technical concepts into accessible, actionable frameworks that teams can use immediately.",
-    author: "Dr. Elena Rodriguez",
-    title: "Dean of Business",
-    organization: "State University"
-  }
+export const TECHNICAL_WRITING = [
+  { title: "Documentation", description: "Clear, maintainable guides that help teams understand systems and processes." },
+  { title: "Standard Operating Procedures", description: "Step-by-step procedures that reduce ambiguity and ensure consistency." },
+  { title: "Proposal Writing", description: "Structured proposals that articulate goals, scope, and expected outcomes." },
+  { title: "Terms of Reference", description: "Precise documents that define roles, responsibilities, and deliverables." },
+  { title: "Minutes", description: "Accurate, actionable meeting records that keep teams aligned." },
+  { title: "Reports", description: "Insightful reports that summarize findings and support decision-making." },
+  { title: "Technical Documentation", description: "Developer-friendly documentation for APIs, systems, and workflows." },
+  { title: "AI-assisted Documentation", description: "Using AI tools to draft, structure, and accelerate documentation workflows." }
+];
+
+export const DIGITAL_MARKETING = [
+  { title: "Content Strategy", description: "Planning content that aligns audience needs with business objectives across the funnel." },
+  { title: "SEO", description: "Optimizing content and structure to improve organic visibility and discoverability." },
+  { title: "Social Media", description: "Building consistent, engaging presence across relevant social platforms." },
+  { title: "Campaign Planning", description: "Designing integrated campaigns with clear goals, channels, and measurement." },
+  { title: "Analytics", description: "Turning data into actionable insights that improve marketing decisions." },
+  { title: "Brand Communication", description: "Crafting clear, consistent messaging that reflects brand values and resonates with audiences." }
+];
+
+export const PROJECT_MANAGEMENT = [
+  { title: "Planning", description: "Defining scope, objectives, timelines, and resources before execution begins." },
+  { title: "Execution", description: "Coordinating tasks and people to keep initiatives moving toward the goal." },
+  { title: "Risk Management", description: "Identifying potential issues early and preparing mitigation strategies." },
+  { title: "Stakeholder Communication", description: "Keeping everyone informed, aligned, and engaged throughout the project lifecycle." },
+  { title: "Agile", description: "Applying iterative, adaptive methods that respond to change and deliver value faster." },
+  { title: "Documentation", description: "Maintaining project records that support transparency, accountability, and learning." }
+];
+
+export const AI_TECHNOLOGY = [
+  { title: "Machine Learning", description: "Building predictive models that learn from data and support decision-making." },
+  { title: "Deep Learning", description: "Working with neural networks for complex pattern recognition and representation learning." },
+  { title: "Prompt Engineering", description: "Designing precise, effective prompts that get reliable outputs from language models." },
+  { title: "Cloud Computing", description: "Leveraging cloud platforms to deploy, scale, and manage AI and data workloads." },
+  { title: "Generative AI", description: "Applying AI to generate, summarize, and transform content and ideas." },
+  { title: "Automation", description: "Connecting tools and AI to reduce repetitive work and accelerate outcomes." },
+  { title: "MLOps", description: "Operationalizing machine learning models with reproducible workflows and monitoring." }
+];
+
+export const CONTACT_LINKS = [
+  { label: "Email", value: "hello@muhamadfikri.dev", href: "mailto:hello@muhamadfikri.dev" },
+  { label: "LinkedIn", value: "/in/muhamadfikri", href: "https://linkedin.com/in/muhamadfikri" },
+  { label: "GitHub", value: "/muhamadfikri", href: "https://github.com/muhamadfikri" }
 ];

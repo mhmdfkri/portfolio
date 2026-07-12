@@ -5,6 +5,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Mail, Linkedin, Github, Send, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
+import { CONTACT_LINKS } from '@/data/content';
+
+const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Email: Mail,
+  LinkedIn: Linkedin,
+  GitHub: Github,
+};
 
 const schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -14,12 +21,6 @@ const schema = z.object({
 });
 
 type FormData = z.infer<typeof schema>;
-
-const CONTACT_LINKS = [
-  { icon: Mail, label: 'Email', value: 'hello@alexander.dev', href: 'mailto:hello@alexander.dev' },
-  { icon: Linkedin, label: 'LinkedIn', value: '/in/alexander', href: 'https://linkedin.com/in/alexander' },
-  { icon: Github, label: 'GitHub', value: '/alexander', href: 'https://github.com/alexander' },
-];
 
 export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
@@ -73,18 +74,7 @@ export default function Contact() {
               color: '#F8FAFC',
             }}
           >
-            Let's build something
-            <br />
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              worth talking about.
-            </span>
+            Let's connect.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -93,8 +83,8 @@ export default function Contact() {
             className="text-base"
             style={{ color: '#94A3B8' }}
           >
-            Whether you have a specific project in mind or just want to explore possibilities,
-            I'm always happy to start with a conversation.
+            If you are interested in collaborating, discussing ideas, or just want to say hello,
+            feel free to reach out.
           </motion.p>
         </div>
 
@@ -115,33 +105,36 @@ export default function Contact() {
                 border: '1px solid rgba(255,255,255,0.07)',
               }}
             >
-              {CONTACT_LINKS.map((link, i) => (
-                <a
-                  key={i}
-                  href={link.href}
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 group"
-                >
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-primary"
-                    style={{
-                      background: 'rgba(37,99,235,0.08)',
-                      border: '1px solid rgba(37,99,235,0.15)',
-                    }}
+              {CONTACT_LINKS.map((link, i) => {
+                const Icon = ICONS[link.label] ?? Mail;
+                return (
+                  <a
+                    key={i}
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 group"
                   >
-                    <link.icon className="w-4 h-4" style={{ color: '#2563EB' }} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-widest font-medium mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                      {link.label}
-                    </p>
-                    <p className="text-sm font-medium group-hover:text-primary transition-colors" style={{ color: '#F8FAFC' }}>
-                      {link.value}
-                    </p>
-                  </div>
-                </a>
-              ))}
+                    <div
+                      className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-primary"
+                      style={{
+                        background: 'rgba(37,99,235,0.08)',
+                        border: '1px solid rgba(37,99,235,0.15)',
+                      }}
+                    >
+                      <Icon className="w-4 h-4" style={{ color: '#2563EB' }} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-widest font-medium mb-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                        {link.label}
+                      </p>
+                      <p className="text-sm font-medium group-hover:text-primary transition-colors" style={{ color: '#F8FAFC' }}>
+                        {link.value}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
 
             {/* Status */}
@@ -158,11 +151,11 @@ export default function Contact() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]" />
                 </span>
                 <p className="text-sm font-semibold" style={{ color: '#22C55E' }}>
-                  Available for projects
+                  Available for opportunities
                 </p>
               </div>
               <p className="text-xs pl-4" style={{ color: 'rgba(34,197,94,0.7)' }}>
-                Accepting new engagements from Q3 2026
+                Open to roles in technology, AI, education, and digital transformation.
               </p>
             </div>
           </motion.div>
@@ -184,7 +177,7 @@ export default function Contact() {
                 <CheckCircle className="w-12 h-12 mb-4" style={{ color: '#22C55E' }} />
                 <h3 className="font-display font-bold text-xl mb-2" style={{ color: '#F8FAFC' }}>Message sent</h3>
                 <p className="text-sm" style={{ color: '#94A3B8' }}>
-                  I'll get back to you within 24 hours.
+                  I will get back to you as soon as possible.
                 </p>
               </div>
             ) : (
@@ -262,7 +255,7 @@ export default function Contact() {
                   <textarea
                     {...register('message')}
                     rows={5}
-                    placeholder="Tell me about your goals, timeline, and any constraints..."
+                    placeholder="Tell me about your goals, timeline, or questions..."
                     className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 resize-none placeholder:text-white/20"
                     style={{
                       background: 'rgba(255,255,255,0.04)',

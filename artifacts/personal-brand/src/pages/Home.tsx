@@ -4,12 +4,14 @@ import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
 import Expertise from '@/components/sections/Expertise';
 import Projects from '@/components/sections/Projects';
-import Metrics from '@/components/sections/Metrics';
-import Services from '@/components/sections/Services';
 import Skills from '@/components/sections/Skills';
+import Certifications from '@/components/sections/Certifications';
 import Timeline from '@/components/sections/Timeline';
-import Research from '@/components/sections/Research';
-import Testimonials from '@/components/sections/Testimonials';
+import Teaching from '@/components/sections/Teaching';
+import TechnicalWriting from '@/components/sections/TechnicalWriting';
+import DigitalMarketing from '@/components/sections/DigitalMarketing';
+import ProjectManagement from '@/components/sections/ProjectManagement';
+import AIAndTechnology from '@/components/sections/AIAndTechnology';
 import Contact from '@/components/sections/Contact';
 
 export default function Home() {
@@ -21,12 +23,14 @@ export default function Home() {
         <About />
         <Expertise />
         <Projects />
-        <Metrics />
-        <Services />
         <Skills />
+        <Certifications />
         <Timeline />
-        <Research />
-        <Testimonials />
+        <Teaching />
+        <TechnicalWriting />
+        <DigitalMarketing />
+        <ProjectManagement />
+        <AIAndTechnology />
         <Contact />
       </main>
       <Footer />

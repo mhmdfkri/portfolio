@@ -24,7 +24,7 @@ export default function Expertise() {
       {/* Faint horizontal rule accent */}
       <div
         className="absolute left-0 right-0 top-0 h-px pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.18) 50%, transparent 100%)' }}
+        style={{ background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.18) 50%, transparent 100%)' }}
       />
 
       <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
@@ -35,7 +35,7 @@ export default function Expertise() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-xs font-semibold uppercase tracking-[0.18em] mb-4"
-            style={{ color: '#2563EB' }}
+            style={{ color: 'hsl(var(--primary))' }}
           >
             Core Expertise
           </motion.p>
@@ -48,12 +48,12 @@ export default function Expertise() {
               fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)',
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
-              color: '#F8FAFC',
+              color: 'hsl(var(--foreground))',
             }}
           >
             Ten disciplines.
             <br />
-            <span style={{ color: '#94A3B8', fontWeight: 400 }}>One integrated approach.</span>
+            <span style={{ color: 'hsl(var(--muted-foreground))', fontWeight: 400 }}>One integrated approach.</span>
           </motion.h2>
         </div>
 
@@ -66,13 +66,13 @@ export default function Expertise() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.05 + 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="group grid grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 cursor-default"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+              style={{ borderBottom: '1px solid hsl(var(--foreground) / 0.06)' }}
             >
               {/* Index */}
               <div className="col-span-1 pt-0.5">
                 <span
                   className="font-mono text-xs font-medium tabular-nums"
-                  style={{ color: 'rgba(255,255,255,0.18)' }}
+                  style={{ color: 'hsl(var(--foreground) / 0.18)' }}
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -82,14 +82,14 @@ export default function Expertise() {
               <div className="col-span-11 md:col-span-3 flex items-start gap-3">
                 <span
                   className="text-lg leading-none mt-0.5 select-none"
-                  style={{ color: 'rgba(37,99,235,0.6)' }}
+                  style={{ color: 'hsl(var(--primary) / 0.6)' }}
                   aria-hidden
                 >
                   {ICON_GLYPHS[item.icon] ?? '→'}
                 </span>
                 <h3
                   className="font-display font-semibold text-base md:text-lg transition-colors duration-200 group-hover:text-primary"
-                  style={{ color: '#F8FAFC', lineHeight: 1.3 }}
+                  style={{ color: 'hsl(var(--foreground))', lineHeight: 1.3 }}
                 >
                   {item.title}
                 </h3>
@@ -97,7 +97,7 @@ export default function Expertise() {
 
               {/* Description */}
               <div className="col-span-11 md:col-span-4 col-start-2 md:col-start-auto">
-                <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
                   {item.description}
                 </p>
               </div>

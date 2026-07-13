@@ -11,7 +11,7 @@ export default function Skills() {
     <section id="skills" className="py-28 md:py-36 bg-background relative overflow-hidden" ref={ref}>
       <div
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.18) 50%, transparent 100%)' }}
+        style={{ background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.18) 50%, transparent 100%)' }}
       />
 
       <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
@@ -22,7 +22,7 @@ export default function Skills() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-xs font-semibold uppercase tracking-[0.18em] mb-4"
-            style={{ color: '#2563EB' }}
+            style={{ color: 'hsl(var(--primary))' }}
           >
             Skills &amp; Tools
           </motion.p>
@@ -35,7 +35,7 @@ export default function Skills() {
               fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)',
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
-              color: '#F8FAFC',
+              color: 'hsl(var(--foreground))',
             }}
           >
             The toolkit behind the work.
@@ -56,15 +56,15 @@ export default function Skills() {
                 onClick={() => setActiveTab(i)}
                 className="group flex items-center gap-3 text-left px-4 py-3 rounded-xl transition-all duration-200 text-sm font-medium"
                 style={{
-                  background: activeTab === i ? 'rgba(37,99,235,0.1)' : 'transparent',
-                  color: activeTab === i ? '#F8FAFC' : '#94A3B8',
-                  border: activeTab === i ? '1px solid rgba(37,99,235,0.2)' : '1px solid transparent',
+                  background: activeTab === i ? 'hsl(var(--primary) / 0.1)' : 'transparent',
+                  color: activeTab === i ? 'hsl(var(--foreground))' : 'hsl(var(--muted-foreground))',
+                  border: activeTab === i ? '1px solid hsl(var(--primary) / 0.2)' : '1px solid transparent',
                 }}
               >
                 {activeTab === i && (
                   <span
                     className="w-1 h-4 rounded-full shrink-0"
-                    style={{ background: '#2563EB' }}
+                    style={{ background: 'hsl(var(--primary))' }}
                   />
                 )}
                 <span className={activeTab === i ? '' : 'pl-4'}>{category.category}</span>
@@ -89,7 +89,7 @@ export default function Skills() {
               >
                 <p
                   className="text-base leading-relaxed mb-8 max-w-2xl"
-                  style={{ color: '#94A3B8' }}
+                  style={{ color: 'hsl(var(--muted-foreground))' }}
                 >
                   {SKILLS[activeTab].description}
                 </p>

@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden"
-      style={{ background: '#020617' }}
+      style={{ background: 'hsl(var(--background))' }}
       aria-label="Hero"
     >
       {/* CSS grid texture */}
@@ -27,7 +27,7 @@ export default function Hero() {
       <motion.div
         className="absolute -top-[200px] -left-[200px] w-[800px] h-[800px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at center, rgba(37,99,235,0.14) 0%, transparent 65%)',
+          background: 'radial-gradient(circle at center, hsl(var(--primary) / 0.14) 0%, transparent 65%)',
         }}
         animate={{ scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
@@ -37,7 +37,7 @@ export default function Hero() {
       <motion.div
         className="absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at center, rgba(20,184,166,0.10) 0%, transparent 65%)',
+          background: 'radial-gradient(circle at center, hsl(var(--accent) / 0.10) 0%, transparent 65%)',
         }}
         animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
@@ -55,15 +55,15 @@ export default function Hero() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full mb-8"
               style={{
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: 'hsl(var(--foreground) / 0.04)',
+                border: '1px solid hsl(var(--foreground) / 0.08)',
               }}
             >
               <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#22C55E]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
               </span>
-              <span className="text-[11px] font-medium text-white/60 tracking-wide uppercase">
+              <span className="text-[11px] font-medium text-foreground/60 tracking-wide uppercase">
                 Open to opportunities
               </span>
             </motion.div>
@@ -74,7 +74,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
               className="text-sm md:text-base font-medium mb-4"
-              style={{ color: '#94A3B8' }}
+              style={{ color: 'hsl(var(--muted-foreground))' }}
             >
               AI Enthusiast • Digital Marketing • Project Management • Technical Writer • Educator
             </motion.p>
@@ -87,25 +87,24 @@ export default function Hero() {
             >
               <h1
                 className="font-display font-bold tracking-tight leading-[1.08] mb-8"
-                style={{ color: '#F8FAFC' }}
+                style={{ color: 'hsl(var(--foreground))' }}
               >
                 <span className="block text-[clamp(2.5rem,6.5vw,5rem)]">Helping People and</span>
-                <span className="block text-[clamp(2.5rem,6.5vw,5rem)]">Organizations Solve</span>
                 <span
                   className="block text-[clamp(2.5rem,6.5vw,5rem)]"
                   style={{
-                    background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
+                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
                   }}
                 >
-                  Problems Through Strategy,
+                  Organizations Solve Problems Through Strategy,
                 </span>
                 <span
                   className="block text-[clamp(2.5rem,6.5vw,5rem)]"
                   style={{
-                    background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
+                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -122,7 +121,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="text-base md:text-lg max-w-[560px] leading-relaxed mb-10"
-              style={{ color: '#94A3B8' }}
+              style={{ color: 'hsl(var(--muted-foreground))' }}
             >
               I combine expertise in digital marketing, project management, technical documentation,
               artificial intelligence, and education to create practical solutions that bridge
@@ -138,10 +137,10 @@ export default function Hero() {
             >
               <button
                 onClick={() => handleNav('#projects')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white group transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-foreground group transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                 style={{
-                  background: '#2563EB',
-                  boxShadow: '0 0 0 1px rgba(37,99,235,0.4), 0 4px 20px rgba(37,99,235,0.25)',
+                  background: 'hsl(var(--primary))',
+                  boxShadow: '0 0 0 1px hsl(var(--primary) / 0.4), 0 4px 20px hsl(var(--primary) / 0.25)',
                 }}
               >
                 View Projects
@@ -152,9 +151,9 @@ export default function Hero() {
                 download
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-200 hover:scale-[1.01]"
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: 'rgba(255,255,255,0.8)',
+                  background: 'hsl(var(--foreground) / 0.04)',
+                  border: '1px solid hsl(var(--foreground) / 0.1)',
+                  color: 'hsl(var(--foreground) / 0.8)',
                 }}
               >
                 Download CV
@@ -177,15 +176,15 @@ export default function Hero() {
               className="absolute -left-10 top-10 z-20 px-4 py-3 rounded-xl"
               style={{
                 background: 'rgba(15,23,42,0.9)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                border: '1px solid hsl(var(--foreground) / 0.08)',
                 backdropFilter: 'blur(12px)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                boxShadow: '0 8px 32px hsl(var(--background) / 0.4)',
               }}
             >
-              <div className="text-xs font-semibold" style={{ color: '#F8FAFC' }}>
+              <div className="text-xs font-semibold" style={{ color: 'hsl(var(--foreground))' }}>
                 Magna Cum Laude
               </div>
-              <div className="text-[10px] uppercase tracking-widest font-medium" style={{ color: '#94A3B8' }}>
+              <div className="text-[10px] uppercase tracking-widest font-medium" style={{ color: 'hsl(var(--muted-foreground))' }}>
                 Linguistics
               </div>
             </motion.div>
@@ -203,9 +202,9 @@ export default function Hero() {
               animate="animate"
               className="relative aspect-[4/5] rounded-[20px] overflow-hidden"
               style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                boxShadow: '0 0 0 1px rgba(255,255,255,0.04), 0 40px 80px rgba(0,0,0,0.5), inset 0 0 60px rgba(37,99,235,0.04)',
+                background: 'hsl(var(--foreground) / 0.03)',
+                border: '1px solid hsl(var(--foreground) / 0.12)',
+                boxShadow: '0 0 0 1px hsl(var(--foreground) / 0.04), 0 40px 80px hsl(var(--background) / 0.5), inset 0 0 60px hsl(var(--primary) / 0.04)',
                 backdropFilter: 'blur(12px)',
               }}
             >
@@ -214,13 +213,13 @@ export default function Hero() {
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center"
                   style={{
-                    background: 'rgba(37,99,235,0.08)',
-                    border: '1px solid rgba(37,99,235,0.2)',
+                    background: 'hsl(var(--primary) / 0.08)',
+                    border: '1px solid hsl(var(--primary) / 0.2)',
                   }}
                 >
-                  <Upload className="w-7 h-7" style={{ color: '#60A5FA' }} />
+                  <Upload className="w-7 h-7" style={{ color: 'hsl(var(--primary))' }} />
                 </div>
-                <p className="font-display font-medium text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                <p className="font-display font-medium text-sm" style={{ color: 'hsl(var(--foreground) / 0.5)' }}>
                   Professional Portrait
                 </p>
               </div>
@@ -229,7 +228,7 @@ export default function Hero() {
               <div
                 className="absolute inset-0 pointer-events-none rounded-[20px]"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(37,99,235,0.08) 0%, transparent 40%, rgba(20,184,166,0.06) 100%)',
+                  background: 'linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, transparent 40%, hsl(var(--accent) / 0.06) 100%)',
                 }}
               />
             </motion.div>
@@ -248,7 +247,7 @@ export default function Hero() {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ArrowDown className="w-4 h-4" style={{ color: 'rgba(255,255,255,0.2)' }} />
+          <ArrowDown className="w-4 h-4" style={{ color: 'hsl(var(--foreground) / 0.2)' }} />
         </motion.div>
       </motion.div>
     </section>

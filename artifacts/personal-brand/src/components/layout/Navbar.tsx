@@ -83,7 +83,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? 'glass border-b border-white/[0.06] py-3'
+            ? 'glass border-b border-border py-3'
             : 'bg-transparent py-5'
         }`}
       >
@@ -91,7 +91,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <a href="/" className="flex items-center gap-2.5 group" aria-label="Home">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-display font-bold text-base shadow-[0_0_0_1px_rgba(37,99,235,0.3)] group-hover:shadow-[0_0_0_1px_rgba(37,99,235,0.6),0_0_20px_rgba(37,99,235,0.2)] transition-all duration-300">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-foreground font-display font-bold text-base shadow-[0_0_0_1px_hsl(var(--primary) / 0.3)] group-hover:shadow-[0_0_0_1px_hsl(var(--primary) / 0.6),0_0_20px_hsl(var(--primary) / 0.2)] transition-all duration-300">
                 M
               </div>
               <span className="font-display font-semibold text-base hidden sm:block text-foreground">
@@ -164,7 +164,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 md:hidden"
-            style={{ background: 'rgba(2, 6, 23, 0.97)', backdropFilter: 'blur(24px)' }}
+            style={{ background: 'hsl(var(--background) / 0.97)', backdropFilter: 'blur(24px)' }}
           >
             <div className="flex flex-col h-full pt-24 px-6 pb-12">
               <nav className="flex-1 flex flex-col justify-center gap-1">
@@ -177,10 +177,10 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.25, delay: i * 0.06 }}
-                    className="flex items-center gap-4 py-4 border-b border-white/[0.06] group"
+                    className="flex items-center gap-4 py-4 border-b border-border group"
                   >
-                    <span className="text-sm font-mono text-white/20 w-6">0{i + 1}</span>
-                    <span className="font-display font-semibold text-2xl text-white/80 group-hover:text-white transition-colors">
+                    <span className="text-sm font-mono text-foreground/20 w-6">0{i + 1}</span>
+                    <span className="font-display font-semibold text-2xl text-foreground/80 group-hover:text-foreground transition-colors">
                       {link.name}
                     </span>
                   </motion.a>
@@ -192,7 +192,7 @@ export default function Navbar() {
                 transition={{ delay: 0.35 }}
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="w-full py-4 rounded-2xl bg-primary text-white font-semibold text-center text-lg"
+                className="w-full py-4 rounded-2xl bg-primary text-foreground font-semibold text-center text-lg"
               >
                 Let's Talk
               </motion.a>
@@ -209,7 +209,7 @@ export default function Navbar() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 10 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 w-10 h-10 rounded-full glass border border-white/[0.12] flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-white/20 transition-all z-40 shadow-xl"
+            className="fixed bottom-8 right-8 w-10 h-10 rounded-full glass border border-foreground/12 flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-white/20 transition-all z-40 shadow-xl"
             aria-label="Back to top"
           >
             <ArrowUp className="w-4 h-4" />

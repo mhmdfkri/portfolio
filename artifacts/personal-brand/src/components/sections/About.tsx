@@ -26,7 +26,7 @@ export default function About() {
       {/* Subtle side accent */}
       <div
         className="absolute top-0 right-0 w-px h-full pointer-events-none"
-        style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(37,99,235,0.15) 50%, transparent 100%)' }}
+        style={{ background: 'linear-gradient(180deg, transparent 0%, hsl(var(--primary) / 0.15) 50%, transparent 100%)' }}
       />
 
       <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
@@ -39,7 +39,7 @@ export default function About() {
             initial="hidden"
             animate={isInView ? 'visible' : 'hidden'}
             className="text-xs font-semibold uppercase tracking-[0.18em] mb-6"
-            style={{ color: '#2563EB' }}
+            style={{ color: 'hsl(var(--primary))' }}
           >
             About
           </motion.p>
@@ -54,13 +54,13 @@ export default function About() {
               fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
               lineHeight: 1.12,
               letterSpacing: '-0.02em',
-              color: '#F8FAFC',
+              color: 'hsl(var(--foreground))',
             }}
           >
             A multidisciplinary professional preparing for a career at the intersection of{' '}
             <span
               style={{
-                background: 'linear-gradient(135deg, #2563EB 0%, #14B8A6 100%)',
+                background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -81,12 +81,12 @@ export default function About() {
             animate={isInView ? 'visible' : 'hidden'}
             className="space-y-6"
           >
-            <p className="text-lg md:text-xl font-light leading-relaxed" style={{ color: '#94A3B8' }}>
+            <p className="text-lg md:text-xl font-light leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
               I am a Magna Cum Laude graduate in Linguistics from Universitas Padjadjaran with a
               strong interest in AI, machine learning, digital marketing, project management,
               technical writing, education, and communication.
             </p>
-            <p className="text-base leading-relaxed" style={{ color: '#94A3B8' }}>
+            <p className="text-base leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
               My academic background in language and communication shapes how I approach every
               domain I enter. It helps me translate complex technical concepts into understandable
               information, design clearer documentation, and communicate across disciplines.
@@ -100,7 +100,7 @@ export default function About() {
             animate={isInView ? 'visible' : 'hidden'}
             className="space-y-6"
           >
-            <p className="text-base leading-relaxed" style={{ color: '#94A3B8' }}>
+            <p className="text-base leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
               I am passionate about lifelong learning. I enjoy building systems, documenting
               processes, teaching people, and solving problems that bridge technology and human
               communication. Whether I am working on a machine learning project, designing a
@@ -110,12 +110,12 @@ export default function About() {
             {/* Quote */}
             <div
               className="pl-5 py-1"
-              style={{ borderLeft: '2px solid rgba(37,99,235,0.5)' }}
+              style={{ borderLeft: '2px solid hsl(var(--primary) / 0.5)' }}
             >
-              <p className="font-display font-medium text-lg italic" style={{ color: '#F8FAFC' }}>
+              <p className="font-display font-medium text-lg italic" style={{ color: 'hsl(var(--foreground))' }}>
                 "The best way to understand something deeply is to explain it simply to someone else."
               </p>
-              <p className="mt-3 text-xs uppercase tracking-widest font-medium" style={{ color: '#94A3B8' }}>
+              <p className="mt-3 text-xs uppercase tracking-widest font-medium" style={{ color: 'hsl(var(--muted-foreground))' }}>
                 Learning Philosophy
               </p>
             </div>
@@ -131,17 +131,17 @@ export default function About() {
         >
           <div
             className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)', divideColor: 'rgba(255,255,255,0.06)' }}
+            style={{ borderTop: '1px solid hsl(var(--foreground) / 0.06)', borderBottom: '1px solid hsl(var(--foreground) / 0.06)', divideColor: 'hsl(var(--foreground) / 0.06)' }}
           >
             {PILLARS.map((p, i) => (
               <div key={i} className="py-8 md:py-10 md:px-10 first:pl-0 last:pr-0 group">
                 <p
                   className="font-display font-semibold text-base mb-3 group-hover:text-primary transition-colors duration-300"
-                  style={{ color: '#F8FAFC' }}
+                  style={{ color: 'hsl(var(--foreground))' }}
                 >
                   {p.label}
                 </p>
-                <p className="text-sm leading-relaxed" style={{ color: '#94A3B8' }}>
+                <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
                   {p.body}
                 </p>
               </div>

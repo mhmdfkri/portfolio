@@ -3,8 +3,8 @@ import { motion, useInView } from 'framer-motion';
 import { TIMELINE } from '@/data/content';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  Work: '#2563EB',
-  Teaching: '#14B8A6',
+  Work: 'hsl(var(--primary))',
+  Teaching: 'hsl(var(--accent))',
   Education: '#F59E0B',
   Certification: '#8B5CF6',
   Learning: '#EC4899',
@@ -19,7 +19,7 @@ export default function Timeline() {
     <section id="timeline" className="py-28 md:py-36 relative overflow-hidden bg-background" ref={ref}>
       <div
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.18) 50%, transparent 100%)' }}
+        style={{ background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.18) 50%, transparent 100%)' }}
       />
 
       <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
@@ -30,7 +30,7 @@ export default function Timeline() {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-xs font-semibold uppercase tracking-[0.18em] mb-4"
-            style={{ color: '#2563EB' }}
+            style={{ color: 'hsl(var(--primary))' }}
           >
             Timeline
           </motion.p>
@@ -43,7 +43,7 @@ export default function Timeline() {
               fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)',
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
-              color: '#F8FAFC',
+              color: 'hsl(var(--foreground))',
             }}
           >
             The journey so far.
@@ -55,7 +55,7 @@ export default function Timeline() {
           {/* Vertical line */}
           <div
             className="absolute left-[11px] top-2 bottom-2 w-px pointer-events-none"
-            style={{ background: 'rgba(255,255,255,0.06)' }}
+            style={{ background: 'hsl(var(--foreground) / 0.06)' }}
           />
 
           <div className="space-y-10">
@@ -70,11 +70,11 @@ export default function Timeline() {
                 {/* Dot */}
                 <div
                   className="absolute left-0 top-1.5 w-[22px] h-[22px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                  style={{ background: 'hsl(var(--background))', border: `2px solid ${CATEGORY_COLORS[item.category] ?? '#94A3B8'}` }}
+                  style={{ background: 'hsl(var(--background))', border: `2px solid ${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}` }}
                 >
                   <div
                     className="w-2 h-2 rounded-full"
-                    style={{ background: CATEGORY_COLORS[item.category] ?? '#94A3B8' }}
+                    style={{ background: CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))' }}
                   />
                 </div>
 
@@ -84,27 +84,27 @@ export default function Timeline() {
                     <span
                       className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
                       style={{
-                        background: `${CATEGORY_COLORS[item.category] ?? '#94A3B8'}18`,
-                        border: `1px solid ${CATEGORY_COLORS[item.category] ?? '#94A3B8'}30`,
-                        color: CATEGORY_COLORS[item.category] ?? '#94A3B8',
+                        background: `${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}18`,
+                        border: `1px solid ${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}30`,
+                        color: CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))',
                       }}
                     >
                       {item.category}
                     </span>
-                    <span className="font-mono text-xs" style={{ color: '#94A3B8' }}>
+                    <span className="font-mono text-xs" style={{ color: 'hsl(var(--muted-foreground))' }}>
                       {item.year}
                     </span>
                   </div>
                   <h3
                     className="font-display font-semibold text-base mb-0.5 transition-colors group-hover:text-primary"
-                    style={{ color: '#F8FAFC' }}
+                    style={{ color: 'hsl(var(--foreground))' }}
                   >
                     {item.title}
                   </h3>
-                  <p className="text-sm mb-3" style={{ color: '#94A3B8' }}>
+                  <p className="text-sm mb-3" style={{ color: 'hsl(var(--muted-foreground))' }}>
                     {item.organization}
                   </p>
-                  <p className="text-sm leading-relaxed" style={{ color: 'rgba(148,163,184,0.75)' }}>
+                  <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground) / 0.75)' }}>
                     {item.description}
                   </p>
                 </div>

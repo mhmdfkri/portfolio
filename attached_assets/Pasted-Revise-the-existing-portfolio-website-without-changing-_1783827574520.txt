@@ -1,0 +1,124 @@
+Revise the existing portfolio website without changing its overall design or layout.
+
+====================================================
+FIX DARK / LIGHT MODE
+====================================================
+
+Currently, when switching to Light Mode, many text elements remain white, making them unreadable.
+
+Fix the entire color system so every text element automatically adapts to the current theme.
+
+Requirements:
+
+• Never hardcode text colors such as text-white or #FFFFFF.
+• Use semantic color tokens instead.
+• All text should automatically switch between dark and light themes.
+
+Example color system:
+
+Primary text
+Dark mode: #F8FAFC
+Light mode: #0F172A
+
+Secondary text
+Dark mode: #CBD5E1
+Light mode: #475569
+
+Muted text
+Dark mode: #94A3B8
+Light mode: #64748B
+
+Borders, cards, icons, buttons, badges, links, hover states, forms, placeholders, and every UI component must also adapt correctly.
+
+Review every page and every component to ensure there are no unreadable elements in either theme.
+
+====================================================
+THEME CONSISTENCY
+====================================================
+
+Verify:
+
+• Hero
+• Navbar
+• Footer
+• Cards
+• Buttons
+• Timeline
+• Skills
+• Projects
+• Certifications
+• Contact
+• Forms
+• Badges
+• Tags
+• Icons
+• Hover effects
+
+Everything must display correctly in both Light Mode and Dark Mode.
+
+====================================================
+CONTACT INFORMATION
+====================================================
+
+Replace the placeholder contact information with my real contact information exactly as shown in my CV.
+
+Use the following details exactly:
+
+Name:
+Muhamad Fikri
+
+Location:
+Bandung, Jawa Barat, Indonesia
+
+Phone:
++62 895-3721-07706
+
+Email:
+muhamadfikri2704@gmail.com
+
+LinkedIn:
+https://www.linkedin.com/in/muhamadfikri27
+
+Remove any fake contact information currently displayed.
+
+Do not invent social media accounts that are not provided.
+
+If GitHub, Instagram, portfolio links, or other social media are currently placeholders and no real information is available, hide them until real links are provided instead of displaying fake ones.
+
+====================================================
+CONTACT SECTION
+====================================================
+
+Keep the premium design.
+
+Include:
+
+• Phone
+• Email
+• Location
+• LinkedIn
+
+Each item should include an appropriate Lucide icon.
+
+All links should be clickable:
+
+Phone → tel:
+Email → mailto:
+LinkedIn → opens in a new tab
+
+====================================================
+QUALITY CHECK
+====================================================
+
+Before finishing, perform a full audit of both Light Mode and Dark Mode.
+
+Ensure:
+
+• No white text appears on white backgrounds.
+• No dark text appears on dark backgrounds.
+• Contrast meets WCAG AA accessibility guidelines.
+• Every page remains readable and visually consistent in both themes.
+
+Do not redesign the website.
+
+Only improve theme compatibility and replace the contact information with the real data above.

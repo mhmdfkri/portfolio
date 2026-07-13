@@ -260,7 +260,8 @@ export const AI_TECHNOLOGY = [
 ];
 
 export const CONTACT_LINKS = [
-  { label: "Email", value: "hello@muhamadfikri.dev", href: "mailto:hello@muhamadfikri.dev" },
-  { label: "LinkedIn", value: "/in/muhamadfikri", href: "https://linkedin.com/in/muhamadfikri" },
-  { label: "GitHub", value: "/muhamadfikri", href: "https://github.com/muhamadfikri" }
+  { label: "Phone", value: "+62 895-3721-07706", href: "tel:+62895372107706" },
+  { label: "Email", value: "muhamadfikri2704@gmail.com", href: "mailto:muhamadfikri2704@gmail.com" },
+  { label: "Location", value: "Bandung, Jawa Barat, Indonesia", href: "" },
+  { label: "LinkedIn", value: "linkedin.com/in/muhamadfikri27", href: "https://www.linkedin.com/in/muhamadfikri27" }
 ];

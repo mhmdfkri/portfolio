@@ -1,10 +1,8 @@
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Linkedin, Mail } from 'lucide-react';
 
 const SOCIAL = [
-  { icon: Linkedin, href: 'https://linkedin.com/in/muhamadfikri', label: 'LinkedIn' },
-  { icon: Github, href: 'https://github.com/muhamadfikri', label: 'GitHub' },
-  { icon: Twitter, href: 'https://twitter.com/muhamadfikri', label: 'X / Twitter' },
-  { icon: Mail, href: 'mailto:hello@muhamadfikri.dev', label: 'Email' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/muhamadfikri27', label: 'LinkedIn' },
+  { icon: Mail, href: 'mailto:muhamadfikri2704@gmail.com', label: 'Email' },
 ];
 
 const NAV = [
@@ -26,13 +24,13 @@ export default function Footer() {
   return (
     <footer
       className="relative py-16 overflow-hidden"
-      style={{ background: '#020617', borderTop: '1px solid rgba(255,255,255,0.06)' }}
+      style={{ background: 'hsl(var(--background))', borderTop: '1px solid hsl(var(--foreground) / 0.06)' }}
     >
       {/* Subtle gradient */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 60% 100% at 50% 100%, rgba(37,99,235,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 100% at 50% 100%, hsl(var(--primary) / 0.04) 0%, transparent 70%)',
         }}
       />
 
@@ -43,16 +41,16 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-display font-bold text-base"
-                style={{ background: 'linear-gradient(135deg, #2563EB, #14B8A6)' }}
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-foreground font-display font-bold text-base"
+                style={{ background: 'linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))' }}
               >
                 M
               </div>
-              <span className="font-display font-semibold text-base" style={{ color: '#F8FAFC' }}>
+              <span className="font-display font-semibold text-base" style={{ color: 'hsl(var(--foreground))' }}>
                 Muhamad Fikri
               </span>
             </div>
-            <p className="text-sm max-w-xs" style={{ color: '#94A3B8' }}>
+            <p className="text-sm max-w-xs" style={{ color: 'hsl(var(--muted-foreground))' }}>
               AI, Digital Marketing, Project Management, Technical Writing & Education.
               <br />
               Bridging technology and human communication.
@@ -67,7 +65,7 @@ export default function Footer() {
                 href={link.href}
                 onClick={(e) => handleClick(e, link.href)}
                 className="text-sm transition-colors duration-200 hover:text-foreground"
-                style={{ color: '#94A3B8' }}
+                style={{ color: 'hsl(var(--muted-foreground))' }}
               >
                 {link.name}
               </a>
@@ -85,19 +83,19 @@ export default function Footer() {
                 aria-label={s.label}
                 className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200"
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  color: '#94A3B8',
+                  background: 'hsl(var(--foreground) / 0.04)',
+                  border: '1px solid hsl(var(--foreground) / 0.07)',
+                  color: 'hsl(var(--muted-foreground))',
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(37,99,235,0.12)';
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(37,99,235,0.25)';
-                  (e.currentTarget as HTMLAnchorElement).style.color = '#F8FAFC';
+                  (e.currentTarget as HTMLAnchorElement).style.background = 'hsl(var(--primary) / 0.12)';
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = 'hsl(var(--primary) / 0.25)';
+                  (e.currentTarget as HTMLAnchorElement).style.color = 'hsl(var(--foreground))';
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.04)';
-                  (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(255,255,255,0.07)';
-                  (e.currentTarget as HTMLAnchorElement).style.color = '#94A3B8';
+                  (e.currentTarget as HTMLAnchorElement).style.background = 'hsl(var(--foreground) / 0.04)';
+                  (e.currentTarget as HTMLAnchorElement).style.borderColor = 'hsl(var(--foreground) / 0.07)';
+                  (e.currentTarget as HTMLAnchorElement).style.color = 'hsl(var(--muted-foreground))';
                 }}
               >
                 <s.icon className="w-4 h-4" />
@@ -109,12 +107,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-12 pt-8"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+          style={{ borderTop: '1px solid hsl(var(--foreground) / 0.05)' }}
         >
-          <p className="text-xs" style={{ color: 'rgba(148,163,184,0.5)' }}>
+          <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground) / 0.5)' }}>
             &copy; {new Date().getFullYear()} Muhamad Fikri. All rights reserved.
           </p>
-          <p className="text-xs" style={{ color: 'rgba(148,163,184,0.35)' }}>
+          <p className="text-xs" style={{ color: 'hsl(var(--muted-foreground) / 0.35)' }}>
             Designed with precision. Built to last.
           </p>
         </div>

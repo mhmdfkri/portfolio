@@ -1,152 +1,123 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { GraduationCap } from 'lucide-react';
+import SectionHeading from '@/components/shared/SectionHeading';
+import StaggeredText from '@/components/shared/StaggeredText';
+import { Persona } from '@/data/personas';
+import { Language, TRANSLATIONS } from '@/data/translations';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+interface AboutProps {
+  selectedPersona: Persona;
+  language: Language;
+}
 
-const PILLARS = [
-  { label: 'Lifelong learning', body: 'I believe the most valuable skill is the ability to keep learning. Every project is a chance to deepen my understanding of technology, people, and systems.' },
-  { label: 'Translation', body: 'I translate complex technical concepts into clear, understandable information — whether in documentation, teaching, or cross-functional collaboration.' },
-  { label: 'Systems thinking', body: 'I enjoy building systems, documenting processes, and solving problems that sit at the intersection of strategy, technology, and human communication.' },
-];
+const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } };
 
-export default function About() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
+export default function About({ selectedPersona, language }: AboutProps) {
+  const t = TRANSLATIONS[language];
+  const customBio = t.about.bios[selectedPersona.id] || t.about.bios['default'];
 
   return (
-    <section id="about" className="py-28 md:py-36 relative overflow-hidden bg-background" ref={ref}>
-      {/* Subtle side accent */}
-      <div
-        className="absolute top-0 right-0 w-px h-full pointer-events-none"
-        style={{ background: 'linear-gradient(180deg, transparent 0%, hsl(var(--primary) / 0.15) 50%, transparent 100%)' }}
-      />
+    <section id="about" className="py-16 md:py-24 bg-background/80 border-y border-border relative">
+      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" aria-hidden="true" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        
+        {/* Section Heading on top - zero empty space below */}
+        <SectionHeading badge={t.about.badge} title={t.about.title} className="mb-6 md:mb-8 max-w-4xl" />
 
-      <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
+        {/* Balanced 2-Column Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          {/* Left Column: Narrative & Story */}
+          <div className="lg:col-span-7 flex flex-col gap-5 text-base md:text-lg font-sans text-muted-foreground leading-relaxed">
+            <StaggeredText 
+              key={`stagger-${language}-${selectedPersona.id}`}
+              className="text-xl md:text-2xl font-heading font-semibold text-foreground leading-snug" 
+              text={selectedPersona.id === 'all' 
+                ? t.about.defaultStagger
+                : `${t.about.customStaggerPrefix}${selectedPersona.name}${t.about.customStaggerSuffix}`
+              } 
+            />
+            <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-50px' }} className="space-y-4">
+              <p className="leading-relaxed">{t.about.para1}</p>
+              <p className="leading-relaxed">{t.about.para2}</p>
+            </motion.div>
+          </div>
 
-        {/* ── Opening statement ─────────────────────────── */}
-        <div className="mb-20 md:mb-28">
-          <motion.p
-            custom={0}
-            variants={fadeUp}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            className="text-xs font-semibold uppercase tracking-[0.18em] mb-6"
-            style={{ color: 'hsl(var(--primary))' }}
-          >
-            About
-          </motion.p>
-
-          <motion.h2
-            custom={0.08}
-            variants={fadeUp}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            className="font-display font-bold text-balance max-w-4xl"
-            style={{
-              fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
-              color: 'hsl(var(--foreground))',
-            }}
-          >
-            A multidisciplinary professional preparing for a career at the intersection of{' '}
-            <span
-              style={{
-                background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
+          {/* Right Column: Academic Foundation Card */}
+          <div className="lg:col-span-5">
+            <motion.div 
+              variants={fadeUp} 
+              initial="hidden" 
+              whileInView="visible" 
+              viewport={{ once: true, margin: '-50px' }} 
+              className="p-6 rounded-2xl bg-card border border-border/80 shadow-sm space-y-5"
             >
-              technology, AI, education,
-            </span>{' '}
-            and digital transformation.
-          </motion.h2>
+              <div className="flex items-center gap-2.5 pb-3.5 border-b border-border/60">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <h3 className="text-lg font-heading font-bold text-foreground">
+                  {t.about.educationTitle}
+                </h3>
+              </div>
+
+              <div className="space-y-3.5">
+                {/* UNPAD Card */}
+                <div className="p-4 rounded-xl bg-muted/40 border border-border/60 hover:border-primary/40 transition-all flex items-start gap-3.5">
+                  <div className="w-10 h-10 shrink-0 rounded-lg bg-card p-1 border border-border/50 flex items-center justify-center">
+                    <img src={t.about.education.unpad.logo} alt="Universitas Padjadjaran Logo" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm font-heading font-bold text-foreground truncate">{t.about.education.unpad.institution}</h4>
+                      {t.about.education.unpad.badge && (
+                        <span className="text-[10px] font-mono font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0">
+                          {t.about.education.unpad.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs font-sans text-muted-foreground leading-relaxed">
+                      {t.about.education.unpad.details}
+                    </p>
+                  </div>
+                </div>
+
+                {/* UGM Card */}
+                <div className="p-4 rounded-xl bg-muted/40 border border-border/60 hover:border-primary/40 transition-all flex items-start gap-3.5">
+                  <div className="w-10 h-10 shrink-0 rounded-lg bg-card p-1 border border-border/50 flex items-center justify-center">
+                    <img src={t.about.education.ugm.logo} alt="Universitas Gadjah Mada Logo" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm font-heading font-bold text-foreground truncate">{t.about.education.ugm.institution}</h4>
+                      {t.about.education.ugm.badge && (
+                        <span className="text-[10px] font-mono font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20 shrink-0">
+                          {t.about.education.ugm.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs font-sans text-muted-foreground leading-relaxed">
+                      {t.about.education.ugm.details}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
         </div>
 
-        {/* ── Two-column body ───────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 lg:gap-20 mb-20 md:mb-28">
-          <motion.div
-            custom={0.15}
-            variants={fadeUp}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            className="space-y-6"
-          >
-            <p className="text-lg md:text-xl font-light leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
-              I am a Magna Cum Laude graduate in Linguistics from Universitas Padjadjaran with a
-              strong interest in AI, machine learning, digital marketing, project management,
-              technical writing, education, and communication.
-            </p>
-            <p className="text-base leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
-              My academic background in language and communication shapes how I approach every
-              domain I enter. It helps me translate complex technical concepts into understandable
-              information, design clearer documentation, and communicate across disciplines.
-            </p>
-          </motion.div>
-
-          <motion.div
-            custom={0.22}
-            variants={fadeUp}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            className="space-y-6"
-          >
-            <p className="text-base leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
-              I am passionate about lifelong learning. I enjoy building systems, documenting
-              processes, teaching people, and solving problems that bridge technology and human
-              communication. Whether I am working on a machine learning project, designing a
-              marketing campaign, or standardizing documentation, I focus on creating practical,
-              lasting value.
-            </p>
-            {/* Quote */}
-            <div
-              className="pl-5 py-1"
-              style={{ borderLeft: '2px solid hsl(var(--primary) / 0.5)' }}
-            >
-              <p className="font-display font-medium text-lg italic" style={{ color: 'hsl(var(--foreground))' }}>
-                "The best way to understand something deeply is to explain it simply to someone else."
-              </p>
-              <p className="mt-3 text-xs uppercase tracking-widest font-medium" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                Learning Philosophy
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* ── Three pillars ─────────────────────────────── */}
-        <motion.div
-          custom={0.3}
+        {/* Full-width Personal Quote Banner */}
+        <motion.div 
           variants={fadeUp}
           initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, margin: '-40px' }}
+          className="mt-8 p-5 md:p-6 rounded-2xl bg-card/90 backdrop-blur-md border border-border/80 border-l-4 border-l-primary shadow-sm"
         >
-          <div
-            className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x"
-            style={{ borderTop: '1px solid hsl(var(--foreground) / 0.06)', borderBottom: '1px solid hsl(var(--foreground) / 0.06)', divideColor: 'hsl(var(--foreground) / 0.06)' }}
-          >
-            {PILLARS.map((p, i) => (
-              <div key={i} className="py-8 md:py-10 md:px-10 first:pl-0 last:pr-0 group">
-                <p
-                  className="font-display font-semibold text-base mb-3 group-hover:text-primary transition-colors duration-300"
-                  style={{ color: 'hsl(var(--foreground))' }}
-                >
-                  {p.label}
-                </p>
-                <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                  {p.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p className="text-base md:text-lg italic font-sans text-foreground/95 leading-relaxed">
+            "{customBio}"
+          </p>
         </motion.div>
 
       </div>

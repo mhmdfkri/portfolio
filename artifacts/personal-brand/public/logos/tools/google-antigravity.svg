@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="antigrav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9" fill="none" stroke="url(#antigrav-grad)" stroke-width="2"/>
+  <ellipse cx="12" cy="12" rx="9" ry="4" fill="none" stroke="url(#antigrav-grad)" stroke-width="1.5" transform="rotate(-30 12 12)"/>
+  <circle cx="12" cy="12" r="3" fill="url(#antigrav-grad)"/>
+</svg>

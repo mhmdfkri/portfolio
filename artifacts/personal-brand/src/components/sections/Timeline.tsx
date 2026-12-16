@@ -1,115 +1,153 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { TIMELINE } from '@/data/content';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Briefcase, Target, Zap, CheckCircle2 } from 'lucide-react';
+import { LOGOS } from '@/data/content';
+import SectionHeading from '@/components/shared/SectionHeading';
+import { Persona } from '@/data/personas';
+import { Language, TRANSLATIONS, StarExperienceItem } from '@/data/translations';
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Work: 'hsl(var(--primary))',
-  Teaching: 'hsl(var(--accent))',
-  Education: '#F59E0B',
-  Certification: '#8B5CF6',
-  Learning: '#EC4899',
-  Experience: '#10B981',
-};
+interface TimelineProps {
+  selectedPersona: Persona;
+  language: Language;
+}
 
-export default function Timeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
+const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } };
+
+export default function Timeline({ selectedPersona, language }: TimelineProps) {
+  const [imgErrors, setImgErrors] = useState<Record<number, boolean>>({});
+  const t = TRANSLATIONS[language];
+
+  const experiences: StarExperienceItem[] = 
+    t.timeline.personaExperiences?.[selectedPersona.id] || 
+    t.timeline.personaExperiences?.['default'] || 
+    [];
+
+  const starBadge = t.timeline.starBadge || {
+    situation: 'Situation (S)',
+    task: 'Task (T)',
+    action: 'Action (A)',
+    result: 'Result (R)'
+  };
 
   return (
-    <section id="timeline" className="py-28 md:py-36 relative overflow-hidden bg-background" ref={ref}>
-      <div
-        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.18) 50%, transparent 100%)' }}
-      />
+    <section id="experiences" className="py-24 md:py-32 bg-background overflow-hidden relative border-t border-border">
+      <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+        <SectionHeading badge={t.timeline.badge} title={t.timeline.title} subtitle={t.timeline.subtitle} />
 
-      <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
-        {/* Header */}
-        <div className="mb-16 md:mb-20">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-xs font-semibold uppercase tracking-[0.18em] mb-4"
-            style={{ color: 'hsl(var(--primary))' }}
-          >
-            Timeline
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.06 }}
-            className="font-display font-bold"
-            style={{
-              fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)',
-              lineHeight: 1.1,
-              letterSpacing: '-0.02em',
-              color: 'hsl(var(--foreground))',
-            }}
-          >
-            The journey so far.
-          </motion.h2>
-        </div>
+        <div className="relative ml-2 md:ml-6 mt-16">
+          {/* Vertical line indicator */}
+          <div className="absolute top-0 bottom-0 left-[15px] md:left-[19px] w-0.5 bg-border" aria-hidden="true" />
 
-        {/* Timeline items */}
-        <div className="relative max-w-2xl">
-          {/* Vertical line */}
-          <div
-            className="absolute left-[11px] top-2 bottom-2 w-px pointer-events-none"
-            style={{ background: 'hsl(var(--foreground) / 0.06)' }}
-          />
+          <div className="space-y-12">
+            {experiences.map((item, idx) => {
+              const logoUrl = item.logo ? LOGOS[item.logo] : null;
+              const showLogo = logoUrl && !imgErrors[idx];
 
-          <div className="space-y-10">
-            {TIMELINE.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="relative pl-9 group"
-              >
-                {/* Dot */}
-                <div
-                  className="absolute left-0 top-1.5 w-[22px] h-[22px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                  style={{ background: 'hsl(var(--background))', border: `2px solid ${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}` }}
+              return (
+                <motion.div 
+                  key={`${selectedPersona.id}-${language}-${idx}`}
+                  variants={fadeUp} 
+                  initial="hidden" 
+                  whileInView="visible" 
+                  viewport={{ once: true, margin: '-80px' }} 
+                  className="pl-12 md:pl-16 relative group"
                 >
-                  <div
-                    className="w-2 h-2 rounded-full"
-                    style={{ background: CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))' }}
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="pb-1">
-                  <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <span
-                      className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
-                      style={{
-                        background: `${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}18`,
-                        border: `1px solid ${CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))'}30`,
-                        color: CATEGORY_COLORS[item.category] ?? 'hsl(var(--muted-foreground))',
-                      }}
-                    >
-                      {item.category}
-                    </span>
-                    <span className="font-mono text-xs" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                      {item.year}
-                    </span>
-                  </div>
-                  <h3
-                    className="font-display font-semibold text-base mb-0.5 transition-colors group-hover:text-primary"
-                    style={{ color: 'hsl(var(--foreground))' }}
+                  {/* Circle Marker / Logo */}
+                  <div 
+                    className="absolute left-0 top-1 w-8 h-8 md:w-10 md:h-10 rounded-full bg-card border-2 border-primary/60 shadow-md flex items-center justify-center transition-all duration-300 z-10 group-hover:scale-110 group-hover:border-primary" 
                   >
-                    {item.title}
-                  </h3>
-                  <p className="text-sm mb-3" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                    {item.organization}
-                  </p>
-                  <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground) / 0.75)' }}>
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+                    {showLogo ? (
+                      <img 
+                        src={logoUrl} 
+                        alt={item.organization} 
+                        className="w-4 h-4 md:w-5 md:h-5 object-contain rounded-sm"
+                        onError={() => {
+                          setImgErrors(prev => ({ ...prev, [idx]: true }));
+                        }}
+                      />
+                    ) : (
+                      <Briefcase className="w-4 h-4 text-primary" />
+                    )}
+                  </div>
+
+                  {/* Content Container */}
+                  <div className="bg-card/40 border border-border/80 rounded-2xl p-6 md:p-8 hover:border-primary/40 transition-all duration-300 shadow-sm space-y-4">
+                    {/* Header */}
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-border/60 pb-4">
+                      <div>
+                        <span className="text-xs font-mono font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20 inline-block mb-2">
+                          {item.period}
+                        </span>
+                        <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground">
+                          {item.role}
+                        </h3>
+                        <h4 className="text-sm font-sans font-medium text-muted-foreground mt-0.5">
+                          {item.organization}
+                        </h4>
+                      </div>
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground bg-muted px-2.5 py-1 rounded-md shrink-0">
+                        {t.timeline.milestoneBadge}
+                      </span>
+                    </div>
+
+                    {/* STAR Framework Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 font-sans">
+                      {/* Situation */}
+                      <div className="p-4 rounded-xl bg-background/60 border border-border/60 hover:border-blue-500/30 transition-colors">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <Target className="w-3.5 h-3.5 text-blue-500" />
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-500 bg-blue-500/10 px-2 py-0.5 rounded">
+                            {starBadge.situation}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {item.situation}
+                        </p>
+                      </div>
+
+                      {/* Task */}
+                      <div className="p-4 rounded-xl bg-background/60 border border-border/60 hover:border-amber-500/30 transition-colors">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <Zap className="w-3.5 h-3.5 text-amber-500" />
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded">
+                            {starBadge.task}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {item.task}
+                        </p>
+                      </div>
+
+                      {/* Action */}
+                      <div className="p-4 rounded-xl bg-background/60 border border-border/60 hover:border-emerald-500/30 transition-colors">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">
+                            {starBadge.action}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {item.action}
+                        </p>
+                      </div>
+
+                      {/* Result */}
+                      <div className="p-4 rounded-xl bg-background/60 border border-border/60 hover:border-purple-500/30 transition-colors">
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-purple-500" />
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-500 bg-purple-500/10 px-2 py-0.5 rounded">
+                            {starBadge.result}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          {item.result}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,120 +1,99 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { EXPERTISE } from '@/data/content';
+import { motion } from 'framer-motion';
+import { BrainCircuit, Briefcase, FileText, GraduationCap, LineChart, CheckCircle2, Languages } from 'lucide-react';
+import { EXPERTISE_PILLARS } from '@/data/content';
+import SectionHeading from '@/components/shared/SectionHeading';
+import { Persona } from '@/data/personas';
+import { Language, TRANSLATIONS } from '@/data/translations';
 
-const ICON_GLYPHS: Record<string, string> = {
-  Cpu: '◈',
-  Brain: '◎',
-  Megaphone: '↗',
-  Kanban: '⊞',
-  FileText: '¶',
-  ClipboardList: '☰',
-  GraduationCap: '◉',
-  Users: '◐',
-  MessageCircle: '∞',
-  Languages: '∿',
+interface ExpertiseProps {
+  selectedPersona: Persona;
+  language: Language;
+}
+
+const ICONS: Record<string, React.ComponentType<{ className?: string }>> = { BrainCircuit, LineChart, Briefcase, FileText, GraduationCap, Languages };
+const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } };
+
+const PERSONA_PILLAR_MAP: Record<string, string> = {
+  'digital-marketing': 'digital-marketing',
+  'creative-designer': 'digital-marketing',
+  'business-development': 'digital-marketing',
+  'ai-prompt-engineer': 'ai-tech',
+  'data-analyst': 'ai-tech',
+  'content-writer': 'technical-writing',
+  'executive-assistant': 'technical-writing',
+  'public-relations': 'technical-writing',
+  'technical-writer': 'technical-writing',
+  'project-manager': 'project-management',
+  'event-manager': 'project-management',
+  'community-manager': 'education',
+  'educator': 'education'
 };
 
-export default function Expertise() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
+export default function Expertise({ selectedPersona, language }: ExpertiseProps) {
+  const t = TRANSLATIONS[language];
+  const matchedPillarId = PERSONA_PILLAR_MAP[selectedPersona.id] || '';
+  
+  const sortedPillars = [...EXPERTISE_PILLARS].sort((a, b) => {
+    if (a.id === matchedPillarId) return -1;
+    if (b.id === matchedPillarId) return 1;
+    return 0;
+  });
 
   return (
-    <section id="expertise" className="py-28 md:py-36 bg-background relative overflow-hidden" ref={ref}>
-      {/* Faint horizontal rule accent */}
-      <div
-        className="absolute left-0 right-0 top-0 h-px pointer-events-none"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.18) 50%, transparent 100%)' }}
-      />
-
-      <div className="container mx-auto px-5 md:px-8 max-w-[1280px]">
-        {/* Header */}
-        <div className="mb-16 md:mb-20 max-w-xl">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs font-semibold uppercase tracking-[0.18em] mb-4"
-            style={{ color: 'hsl(var(--primary))' }}
-          >
-            Core Expertise
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-bold text-balance"
-            style={{
-              fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)',
-              lineHeight: 1.1,
-              letterSpacing: '-0.02em',
-              color: 'hsl(var(--foreground))',
-            }}
-          >
-            Ten disciplines.
-            <br />
-            <span style={{ color: 'hsl(var(--muted-foreground))', fontWeight: 400 }}>One integrated approach.</span>
-          </motion.h2>
-        </div>
-
-        {/* Numbered list */}
-        <div>
-          {EXPERTISE.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.05 + 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group grid grid-cols-12 gap-4 md:gap-8 py-6 md:py-8 cursor-default"
-              style={{ borderBottom: '1px solid hsl(var(--foreground) / 0.06)' }}
+    <section id="expertise" className="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+      <SectionHeading badge={t.expertise.badge} title={t.expertise.title} subtitle={t.expertise.subtitle} />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sortedPillars.map((pillar) => { 
+          const Icon = ICONS[pillar.icon] ?? BrainCircuit; 
+          const isHighlighted = pillar.id === matchedPillarId;
+          const trans = t.expertise.pillars[pillar.id] || { title: pillar.title, description: pillar.description, skills: pillar.skills };
+          
+          return (
+            <motion.article 
+              key={pillar.id} 
+              layout
+              variants={fadeUp} 
+              initial="hidden" 
+              whileInView="visible" 
+              viewport={{ once: true, margin: '-50px' }} 
+              className={`group relative p-6 md:p-8 rounded-[24px] glass-panel border hover:border-primary/40 transition-all duration-500 overflow-hidden flex flex-col justify-between col-span-1 ${
+                isHighlighted 
+                  ? 'border-primary/60 shadow-[0_20px_50px_rgba(var(--primary-rgb),0.12)] bg-primary/[0.02]' 
+                  : 'border-border'
+              }`}
             >
-              {/* Index */}
-              <div className="col-span-1 pt-0.5">
-                <span
-                  className="font-mono text-xs font-medium tabular-nums"
-                  style={{ color: 'hsl(var(--foreground) / 0.18)' }}
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </div>
+              <div className={`absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent transition-opacity duration-500 pointer-events-none ${
+                isHighlighted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+              }`} />
+              
+              {isHighlighted && (
+                <div className="absolute top-6 right-6 px-3 py-1 text-[9px] font-mono font-bold uppercase tracking-wider rounded-full bg-primary/20 text-primary border border-primary/30 z-20 animate-pulse">
+                  {t.expertise.focusBadge}
+                </div>
+              )}
 
-              {/* Title + glyph */}
-              <div className="col-span-11 md:col-span-3 flex items-start gap-3">
-                <span
-                  className="text-lg leading-none mt-0.5 select-none"
-                  style={{ color: 'hsl(var(--primary) / 0.6)' }}
-                  aria-hidden
-                >
-                  {ICON_GLYPHS[item.icon] ?? '→'}
-                </span>
-                <h3
-                  className="font-display font-semibold text-base md:text-lg transition-colors duration-200 group-hover:text-primary"
-                  style={{ color: 'hsl(var(--foreground))', lineHeight: 1.3 }}
-                >
-                  {item.title}
-                </h3>
-              </div>
-
-              {/* Description */}
-              <div className="col-span-11 md:col-span-4 col-start-2 md:col-start-auto">
-                <p className="text-sm leading-relaxed" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                  {item.description}
-                </p>
-              </div>
-
-              {/* Skills */}
-              <div className="col-span-11 md:col-span-4 col-start-2 md:col-start-auto">
-                <div className="flex flex-wrap gap-1.5">
-                  {item.skills.map((skill, i) => (
-                    <span key={i} className="chip">
-                      {skill}
-                    </span>
+              <div className="relative z-10 flex flex-col gap-6 h-full justify-between">
+                <div className="flex flex-col gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center border border-primary/20 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-sm">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl font-heading font-bold text-foreground pr-16">
+                    {trans.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-sans leading-[1.6]">{trans.description}</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-border/60 mt-auto">
+                  {trans.skills.map((skill, sIdx) => (
+                    <div key={sIdx} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-card/50 border border-border/80 shadow-sm">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                      <span className="font-sans text-[11px] font-medium text-foreground">{skill}</span>
+                    </div>
                   ))}
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </motion.article>
+          ); 
+        })}
       </div>
     </section>
   );

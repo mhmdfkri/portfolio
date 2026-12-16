@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="kiro-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#kiro-grad)" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm-1 6h2v4h-2V8zm0 6h2v2h-2v-2z"/>
+</svg>

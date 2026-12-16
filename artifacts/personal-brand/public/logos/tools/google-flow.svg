@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="50%" stop-color="#34A853"/>
+      <stop offset="100%" stop-color="#FBBC05"/>
+    </linearGradient>
+  </defs>
+  <path fill="none" stroke="url(#flow-grad)" stroke-width="3" stroke-linecap="round" d="M3 12c3-4 6-4 9 0s6 4 9 0"/>
+  <circle cx="6" cy="10" r="2" fill="#4285F4"/>
+  <circle cx="12" cy="14" r="2" fill="#34A853"/>
+  <circle cx="18" cy="10" r="2" fill="#FBBC05"/>
+</svg>

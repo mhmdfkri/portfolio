@@ -1,253 +1,173 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, ArrowDown, Upload } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { 
+  ArrowRight, Download, Target, TrendingUp, Bot, PenTool, FolderKanban, 
+  Users, BarChart3, GraduationCap, Briefcase, Palette, Megaphone, 
+  Calendar, FileText, Cpu, Workflow, Database, MessageSquareCode, ChevronDown 
+} from 'lucide-react';
+import PortraitFrame from '@/components/shared/PortraitFrame';
+import { PERSONAS, Persona } from '@/data/personas';
+import { Language, TRANSLATIONS } from '@/data/translations';
 
-const floatVariant = {
-  initial: { y: 0 },
-  animate: {
-    y: [-8, 8, -8],
-    transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-  },
+interface HeroProps {
+  selectedPersona: Persona;
+  setSelectedPersona: (p: Persona) => void;
+  language: Language;
+}
+
+const PERSONA_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Target, TrendingUp, Bot, PenTool, FolderKanban, Users, BarChart3, 
+  GraduationCap, Briefcase, Palette, Megaphone, Calendar, FileText, 
+  Cpu, Workflow, Database, MessageSquareCode
 };
 
-export default function Hero() {
-  const handleNav = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
+export default function Hero({ selectedPersona, setSelectedPersona, language }: HeroProps) {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const handleNav = (href: string) => { document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' }); };
+  const t = TRANSLATIONS[language];
+  const activeTranslation = selectedPersona.translations[language];
+
+  // Resolve the CV link for the current persona and language
+  const cvLink = selectedPersona.cvLinks[language];
+  // Show CV button only when link exists and is not a placeholder
+  const showCvButton = cvLink && cvLink !== '' && cvLink !== 'LINK_PENDING';
+
+  const SelectedIcon = PERSONA_ICONS[selectedPersona.icon] ?? Target;
 
   return (
-    <section
-      className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden"
-      style={{ background: 'hsl(var(--background))' }}
-      aria-label="Hero"
-    >
-      {/* CSS grid texture */}
-      <div className="absolute inset-0 bg-grid-faded pointer-events-none" />
-
-      {/* Ambient glow — blue, top-left */}
-      <motion.div
-        className="absolute -top-[200px] -left-[200px] w-[800px] h-[800px] rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at center, hsl(var(--primary) / 0.14) 0%, transparent 65%)',
-        }}
-        animate={{ scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Ambient glow — teal, bottom-right */}
-      <motion.div
-        className="absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at center, hsl(var(--accent) / 0.10) 0%, transparent 65%)',
-        }}
-        animate={{ scale: [1, 1.12, 1], opacity: [0.6, 0.9, 0.6] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
-      />
-
-      <div className="container mx-auto px-5 md:px-8 max-w-[1280px] relative z-10 pt-28 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_38%] gap-16 xl:gap-24 items-center">
-
-          {/* ── Left: copy ───────────────────────────────── */}
-          <div>
-            {/* Availability badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full mb-8"
-              style={{
-                background: 'hsl(var(--foreground) / 0.04)',
-                border: '1px solid hsl(var(--foreground) / 0.08)',
-              }}
-            >
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-success" />
-              </span>
-              <span className="text-[11px] font-medium text-foreground/60 tracking-wide uppercase">
-                Open to opportunities
-              </span>
-            </motion.div>
-
-            {/* Name */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm md:text-base font-medium mb-4"
-              style={{ color: 'hsl(var(--muted-foreground))' }}
-            >
-              AI Enthusiast • Digital Marketing • Project Management • Technical Writer • Educator
-            </motion.p>
-
-            {/* Headline */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h1
-                className="font-display font-bold tracking-tight leading-[1.08] mb-8"
-                style={{ color: 'hsl(var(--foreground))' }}
-              >
-                <span className="block text-[clamp(2.5rem,6.5vw,5rem)]">Helping People and</span>
-                <span
-                  className="block text-[clamp(2.5rem,6.5vw,5rem)]"
-                  style={{
-                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
-                  Organizations Solve Problems Through Strategy,
-                </span>
-                <span
-                  className="block text-[clamp(2.5rem,6.5vw,5rem)]"
-                  style={{
-                    background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
-                  Technology, AI, and Communication.
-                </span>
-              </h1>
-            </motion.div>
-
-            {/* Sub */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base md:text-lg max-w-[560px] leading-relaxed mb-10"
-              style={{ color: 'hsl(var(--muted-foreground))' }}
-            >
-              I combine expertise in digital marketing, project management, technical documentation,
-              artificial intelligence, and education to create practical solutions that bridge
-              technology and human communication.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3 mb-12"
-            >
-              <button
-                onClick={() => handleNav('#projects')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-foreground group transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  background: 'hsl(var(--primary))',
-                  boxShadow: '0 0 0 1px hsl(var(--primary) / 0.4), 0 4px 20px hsl(var(--primary) / 0.25)',
-                }}
-              >
-                View Projects
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </button>
-              <a
-                href="/cv-muhamad-fikri.pdf"
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-200 hover:scale-[1.01]"
-                style={{
-                  background: 'hsl(var(--foreground) / 0.04)',
-                  border: '1px solid hsl(var(--foreground) / 0.1)',
-                  color: 'hsl(var(--foreground) / 0.8)',
-                }}
-              >
-                Download CV
-              </a>
-            </motion.div>
-          </div>
-
-          {/* ── Right: portrait frame ──────────────────── */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative hidden lg:block"
+    <section className="relative pt-40 pb-20 md:pt-52 md:pb-32 overflow-hidden px-6 md:px-12 max-w-7xl mx-auto flex items-center min-h-[90vh]">
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px] pointer-events-none" aria-hidden="true" />
+      <div className="relative z-10 w-full flex flex-col-reverse lg:flex-row items-center justify-between gap-16 lg:gap-8">
+        <div className="w-full lg:w-[50%] flex flex-col items-start text-left">
+          
+          {/* Custom Persona Switcher Dropdown */}
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 flex flex-col gap-2 w-full max-w-md z-30"
           >
-            {/* Floating credential — top-left */}
-            <motion.div
-              variants={floatVariant}
-              initial="initial"
-              animate="animate"
-              className="absolute -left-10 top-10 z-20 px-4 py-3 rounded-xl"
-              style={{
-                background: 'rgba(15,23,42,0.9)',
-                border: '1px solid hsl(var(--foreground) / 0.08)',
-                backdropFilter: 'blur(12px)',
-                boxShadow: '0 8px 32px hsl(var(--background) / 0.4)',
-              }}
-            >
-              <div className="text-xs font-semibold" style={{ color: 'hsl(var(--foreground))' }}>
-                Magna Cum Laude
-              </div>
-              <div className="text-[10px] uppercase tracking-widest font-medium" style={{ color: 'hsl(var(--muted-foreground))' }}>
-                Linguistics
-              </div>
-            </motion.div>
-
-            {/* Portrait frame */}
-            <motion.div
-              variants={{
-                initial: { y: 0 },
-                animate: {
-                  y: [-6, 6, -6],
-                  transition: { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1.5 },
-                },
-              }}
-              initial="initial"
-              animate="animate"
-              className="relative aspect-[4/5] rounded-[20px] overflow-hidden"
-              style={{
-                background: 'hsl(var(--foreground) / 0.03)',
-                border: '1px solid hsl(var(--foreground) / 0.12)',
-                boxShadow: '0 0 0 1px hsl(var(--foreground) / 0.04), 0 40px 80px hsl(var(--background) / 0.5), inset 0 0 60px hsl(var(--primary) / 0.04)',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              {/* Replace the inner placeholder with an <img /> when you have a real portrait */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 pointer-events-none">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center"
-                  style={{
-                    background: 'hsl(var(--primary) / 0.08)',
-                    border: '1px solid hsl(var(--primary) / 0.2)',
-                  }}
-                >
-                  <Upload className="w-7 h-7" style={{ color: 'hsl(var(--primary))' }} />
+            <label className="text-xs md:text-sm font-sans font-semibold text-muted-foreground flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              </span>
+              {t.hero.tailorLabel}
+            </label>
+            <div className="relative w-full">
+              <button 
+                type="button"
+                onClick={() => setIsDropdownOpen((v) => !v)}
+                className="w-full bg-card/85 backdrop-blur-md border border-border rounded-2xl px-4 py-3 flex items-center justify-between text-sm font-sans font-semibold text-foreground focus:outline-none focus:border-primary shadow-[0_10px_30px_-15px_rgba(0,0,0,0.1)] hover:bg-card transition-all cursor-pointer"
+                aria-haspopup="listbox"
+                aria-expanded={isDropdownOpen}
+              >
+                <div className="flex items-center gap-3 truncate">
+                  <div className="w-7 h-7 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                    <SelectedIcon className="w-4 h-4" />
+                  </div>
+                  <span className="truncate">{selectedPersona.name}</span>
                 </div>
-                <p className="font-display font-medium text-sm" style={{ color: 'hsl(var(--foreground) / 0.5)' }}>
-                  Professional Portrait
-                </p>
-              </div>
+                <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 shrink-0 ml-2 ${isDropdownOpen ? 'rotate-180 text-primary' : ''}`} />
+              </button>
 
-              {/* Inner gradient border accent */}
-              <div
-                className="absolute inset-0 pointer-events-none rounded-[20px]"
-                style={{
-                  background: 'linear-gradient(135deg, hsl(var(--primary) / 0.08) 0%, transparent 40%, hsl(var(--accent) / 0.06) 100%)',
-                }}
-              />
-            </motion.div>
+              <AnimatePresence>
+                {isDropdownOpen && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setIsDropdownOpen(false)} />
+                    <motion.div 
+                      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                      transition={{ duration: 0.18 }}
+                      className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto rounded-2xl bg-card border border-border shadow-2xl backdrop-blur-xl p-1.5 flex flex-col gap-1"
+                      role="listbox"
+                    >
+                      {PERSONAS.map((p) => {
+                        const IconComp = PERSONA_ICONS[p.icon] ?? Target;
+                        const isSelected = p.id === selectedPersona.id;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => {
+                              setSelectedPersona(p);
+                              setIsDropdownOpen(false);
+                            }}
+                            className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-sans font-semibold text-left transition-all cursor-pointer ${
+                              isSelected 
+                                ? 'bg-primary text-primary-foreground shadow-sm' 
+                                : 'text-foreground hover:bg-muted/70'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3 truncate">
+                              <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${isSelected ? 'bg-white/20 text-white' : 'bg-primary/10 text-primary'}`}>
+                                <IconComp className="w-3.5 h-3.5" />
+                              </div>
+                              <span className="truncate">{p.name}</span>
+                            </div>
+                            {isSelected && <span className="text-xs font-bold shrink-0 ml-2">✓</span>}
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          <motion.h1 
+            key={`title-${selectedPersona.id}-${language}`}
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} 
+            className="text-4xl md:text-5xl lg:text-[3.8rem] font-heading font-bold tracking-tight leading-[1.1] mb-6 text-foreground text-balance"
+          >
+            {selectedPersona.id === 'all' && language === 'en' ? (
+              <>Scaling Brands with <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Data, Strategy & AI.</span></>
+            ) : selectedPersona.id === 'all' && language === 'id' ? (
+              <>Menskalakan Brand dengan <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Data, Strategi & AI.</span></>
+            ) : selectedPersona.id === 'all' && language === 'ja' ? (
+              <>データ、戦略、そして<span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">AIでブランドを拡張する。</span></>
+            ) : (
+              activeTranslation.title
+            )}
+          </motion.h1>
+
+          <motion.p 
+            key={`summary-${selectedPersona.id}-${language}`}
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} 
+            className="text-lg md:text-xl font-sans text-muted-foreground max-w-xl mb-10 leading-[1.7]"
+          >
+            I am <strong className="text-foreground font-semibold">Muhamad Fikri</strong>. {activeTranslation.summary}
+          </motion.p>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} className="flex flex-wrap items-center gap-4">
+            <a href="#projects" onClick={(e) => { e.preventDefault(); handleNav('#projects'); }} className="px-8 py-4 rounded-full bg-foreground text-background font-sans font-medium hover:translate-y-[-1px] active:scale-95 transition-all shadow-[0_20px_45px_-20px_hsl(var(--foreground)/0.45)] flex items-center gap-2 group">
+              {t.hero.exploreWork} <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+            {showCvButton && (
+              <a 
+                href={cvLink} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="px-8 py-4 rounded-full glass-panel text-foreground font-sans font-medium hover:bg-muted/70 hover:translate-y-[-1px] transition-all flex items-center gap-2"
+              >
+                <Download size={18} /> {t.hero.downloadCV}
+              </a>
+            )}
           </motion.div>
         </div>
+        <PortraitFrame language={language} />
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown className="w-4 h-4" style={{ color: 'hsl(var(--foreground) / 0.2)' }} />
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none">
+        <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
+          <span className="block w-4 h-4 border-b-2 border-r-2 rotate-45 border-muted-foreground/40" />
         </motion.div>
       </motion.div>
     </section>

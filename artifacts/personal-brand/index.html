@@ -1,62 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
-    <!-- Dark mode: apply before render to prevent flash -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Muhamad Fikri — a personal brand portfolio blending linguistics, AI, digital marketing, project management, and technical writing." />
+    <meta name="theme-color" content="#020617" />
     <script>
       (function () {
         try {
-          var theme = localStorage.getItem('theme');
-          if (theme === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
+          var theme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.classList.remove('dark', 'sunset');
+          if (theme === 'dark') {
             document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else if (theme === 'sunset') {
+            document.documentElement.classList.add('sunset');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.style.colorScheme = 'light';
           }
         } catch (e) {}
       })();
     </script>
-
-    <!-- Primary meta -->
-    <title>Muhamad Fikri — AI, Marketing, Project Management & Education</title>
-    <meta name="description" content="Multidisciplinary professional specializing in artificial intelligence, digital marketing, project management, technical writing, education, and communication. Helping people and organizations solve problems through strategy, technology, AI, and communication." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://yoursite.com" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yoursite.com" />
-    <meta property="og:title" content="Muhamad Fikri — AI, Marketing, Project Management & Education" />
-    <meta property="og:description" content="Helping people and organizations solve problems through strategy, technology, AI, and communication." />
-    <meta property="og:image" content="https://yoursite.com/og-image.png" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Muhamad Fikri — AI, Marketing, Project Management & Education" />
-    <meta name="twitter:description" content="Helping people and organizations solve problems through strategy, technology, AI, and communication." />
-    <meta name="twitter:image" content="https://yoursite.com/og-image.png" />
-
-    <!-- JSON-LD Person Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Muhamad Fikri",
-      "jobTitle": "Multidisciplinary Professional",
-      "description": "AI, digital marketing, project management, technical writing, education, and communication.",
-      "url": "https://yoursite.com",
-      "sameAs": [
-        "https://linkedin.com/in/muhamadfikri",
-        "https://github.com/muhamadfikri"
-      ]
-    }
-    </script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Muhamad Fikri — Portfolio</title>
   </head>
   <body>
     <div id="root"></div>
